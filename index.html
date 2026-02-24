@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>MS 365 Communication Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0c1f3d; --blue:#0078d4; --blue-dk:#005a9e; --blue-lt:#deedf9;
+  --teams:#464EB8; --teams-lt:#eaebf8; --call:#b4009e; --call-lt:#f7e0f5;
+  --viva:#c55a11; --viva-lt:#fce9d8; --loop:#008272; --loop-lt:#d4efeb;
+  --share:#217346; --share-lt:#d6eedd; --phone:#5a3e8a; --phone-lt:#ede8f7;
+  --yes:#107c10; --yes-lt:#e8f5e8; --no:#a4262c; --no-lt:#fae8e8;
+  --border:#cdd8e8; --surface:#f0f4f9; --text:#0f1f35; --muted:#536880;
+  --shadow:0 2px 16px rgba(12,31,61,0.10); --radius:10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--surface);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;}
+
+/* HEADER */
+header{background:linear-gradient(130deg,var(--navy) 0%,#124078 55%,#1a6aaa 100%);color:white;padding:1.5rem 1.25rem 1.25rem;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(12,31,61,0.3);}
+.header-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+header h1{font-family:'Sora',sans-serif;font-size:clamp(1rem,4vw,1.35rem);font-weight:700;line-height:1.2;letter-spacing:-0.2px;}
+header p{font-size:0.78rem;opacity:0.7;margin-top:0.2rem;font-weight:300;}
+.restart-btn{background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.25);color:white;padding:0.5rem 1rem;border-radius:6px;font-size:0.8rem;font-family:inherit;font-weight:600;cursor:pointer;white-space:nowrap;transition:background 0.15s;flex-shrink:0;}
+.restart-btn:hover{background:rgba(255,255,255,0.22);}
+
+/* PROGRESS */
+.progress-bar-wrap{background:white;border-bottom:1px solid var(--border);padding:0.6rem 1.25rem;}
+.progress-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:0.75rem;}
+.progress-label{font-size:0.72rem;font-weight:600;color:var(--muted);white-space:nowrap;min-width:90px;}
+.progress-track{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),#29b6f6);border-radius:3px;transition:width 0.4s cubic-bezier(.4,0,.2,1);width:0%;}
+
+/* GATE STEPPER */
+.gate-stepper{display:flex;gap:0.35rem;margin-bottom:1rem;}
+.gate-step{flex:1;height:4px;border-radius:2px;background:var(--border);transition:background 0.3s;}
+.gate-step.active{background:var(--blue);}
+.gate-step.done{background:#6ec06e;}
+
+/* GATE PILL */
+.gate-pill{display:inline-flex;align-items:center;gap:0.35rem;padding:0.28rem 0.7rem;border-radius:20px;font-size:0.7rem;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;margin-bottom:0.85rem;}
+.gate-1{background:#e3f0ff;color:#005a9e;}
+.gate-2{background:var(--blue-lt);color:#0078d4;}
+.gate-3{background:var(--teams-lt);color:var(--teams);}
+.gate-4{background:var(--loop-lt);color:var(--loop);}
+
+/* MAIN */
+main{max-width:760px;margin:0 auto;padding:1.5rem 1rem 4rem;}
+
+/* INTRO */
+.intro-card{background:white;border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);animation:slideUp 0.3s cubic-bezier(.4,0,.2,1);}
+.intro-header{background:linear-gradient(130deg,var(--navy) 0%,#124078 100%);color:white;padding:1.6rem 1.25rem;text-align:center;}
+.intro-header h2{font-family:'Sora',sans-serif;font-size:clamp(1.1rem,4vw,1.4rem);font-weight:700;margin-bottom:0.35rem;}
+.intro-header p{font-size:0.84rem;opacity:0.75;}
+.intro-body{padding:1.4rem 1.25rem;}
+.intro-gates{display:flex;flex-direction:column;gap:0.7rem;margin-bottom:1.4rem;}
+.intro-gate{display:flex;align-items:flex-start;gap:0.85rem;padding:0.85rem 1rem;border-radius:8px;border:1px solid var(--border);}
+.intro-gate-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:0.78rem;font-weight:700;color:white;flex-shrink:0;}
+.intro-gate-body{flex:1;}
+.intro-gate-title{font-weight:700;font-size:0.88rem;margin-bottom:0.15rem;}
+.intro-gate-desc{font-size:0.78rem;color:var(--muted);line-height:1.5;}
+.btn-start{width:100%;padding:0.95rem;background:var(--blue);color:white;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:background 0.15s,transform 0.1s;}
+.btn-start:hover{background:var(--blue-dk);transform:translateY(-1px);}
+
+/* QUESTION CARD */
+.q-card{background:white;border:1.5px solid var(--border);border-radius:var(--radius);padding:1.5rem 1.25rem;box-shadow:var(--shadow);animation:slideUp 0.28s cubic-bezier(.4,0,.2,1);}
+@keyframes slideUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.q-meta{display:flex;align-items:center;gap:0.6rem;margin-bottom:1rem;}
+.q-num{width:30px;height:30px;background:var(--blue);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:700;flex-shrink:0;font-family:'Sora',sans-serif;}
+.q-step{font-size:0.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;}
+.q-text{font-family:'Sora',sans-serif;font-size:clamp(1rem,3.5vw,1.15rem);font-weight:700;color:var(--navy);line-height:1.35;margin-bottom:0.45rem;}
+.q-hint{font-size:0.84rem;color:var(--muted);line-height:1.55;margin-bottom:1.4rem;}
+
+/* YES/NO */
+.yn-btns{display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;}
+.yn-btn{padding:0.85rem 1rem;border-radius:8px;border:2px solid transparent;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:0.4rem;}
+.yn-btn.yes{background:var(--yes-lt);color:var(--yes);border-color:#a8d8a8;}
+.yn-btn.yes:hover{background:var(--yes);color:white;border-color:var(--yes);transform:translateY(-2px);box-shadow:0 4px 14px rgba(16,124,16,0.22);}
+.yn-btn.no{background:var(--no-lt);color:var(--no);border-color:#e8b0b0;}
+.yn-btn.no:hover{background:var(--no);color:white;border-color:var(--no);transform:translateY(-2px);box-shadow:0 4px 14px rgba(164,38,44,0.22);}
+
+/* SUB BUTTONS */
+.sub-btns{display:flex;flex-direction:column;gap:0.55rem;}
+.sub-btn{padding:0.9rem 1rem;border-radius:8px;border:1.5px solid var(--border);background:white;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:600;color:var(--text);cursor:pointer;text-align:left;display:flex;align-items:center;gap:0.75rem;transition:all 0.15s;line-height:1.35;}
+.sub-btn:hover{border-color:var(--blue);background:var(--blue-lt);color:var(--blue-dk);transform:translateX(3px);}
+.sub-icon{font-size:1.25rem;flex-shrink:0;}
+.sub-label{flex:1;}
+.sub-label small{display:block;font-weight:400;font-size:0.76rem;color:var(--muted);margin-top:0.15rem;}
+
+/* RESULT CARD */
+.result-card{background:white;border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 24px rgba(12,31,61,0.13);animation:slideUp 0.32s cubic-bezier(.4,0,.2,1);}
+.result-header{padding:1.4rem 1.25rem;color:white;display:flex;align-items:center;gap:1rem;}
+.result-app-icon{width:60px;height:60px;flex-shrink:0;border-radius:14px;overflow:hidden;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;padding:6px;}
+.result-app-icon img{width:100%;height:100%;object-fit:contain;}
+.result-tool{font-family:'Sora',sans-serif;font-size:clamp(1.1rem,4vw,1.35rem);font-weight:700;line-height:1.2;}
+.result-tagline{font-size:0.82rem;opacity:0.82;margin-top:0.3rem;font-weight:300;}
+.result-body{padding:1.25rem;}
+.result-section-label{font-size:0.68rem;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--muted);margin-bottom:0.65rem;}
+.result-reasons{list-style:none;margin-bottom:0.75rem;}
+.result-reasons li{display:flex;align-items:flex-start;gap:0.55rem;font-size:0.875rem;line-height:1.5;margin-bottom:0.45rem;color:var(--text);}
+.check{flex-shrink:0;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;margin-top:2px;color:white;}
+
+/* WHY NOT */
+.why-not-section{border-top:1px solid var(--border);padding-top:0.9rem;margin-top:0.5rem;margin-bottom:1rem;}
+.why-not-label{font-size:0.68rem;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--no);margin-bottom:0.45rem;}
+.why-not-text{font-size:0.83rem;color:var(--muted);line-height:1.55;padding:0.6rem 0.85rem;background:var(--no-lt);border-radius:6px;border-left:3px solid var(--no);}
+
+.pro-tip{padding:0.75rem 1rem;border-radius:7px;font-size:0.82rem;line-height:1.55;margin-top:0;}
+.pro-tip-label{font-size:0.68rem;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:0.35rem;display:flex;align-items:center;gap:0.3rem;}
+.pro-tip-text{font-style:italic;}
+.result-actions{padding:0 1.25rem 1.25rem;display:flex;gap:0.6rem;}
+.btn-restart{flex:1;padding:0.8rem;border-radius:7px;border:1.5px solid var(--border);background:white;font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all 0.15s;}
+.btn-restart:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-lt);}
+.btn-copy{flex:1;padding:0.8rem;border-radius:7px;border:1.5px solid var(--border);background:white;font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all 0.15s;}
+.btn-copy:hover,.btn-copy.copied{border-color:var(--share);color:var(--share);background:var(--share-lt);}
+
+/* CONFIRM OVERLAY */
+.confirm-overlay{position:fixed;inset:0;background:rgba(12,31,61,0.55);display:flex;align-items:center;justify-content:center;z-index:200;padding:1rem;animation:fadeIn 0.15s ease;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.confirm-box{background:white;border-radius:var(--radius);padding:1.5rem;max-width:320px;width:100%;box-shadow:0 8px 40px rgba(12,31,61,0.25);text-align:center;}
+.confirm-box h3{font-family:'Sora',sans-serif;font-size:1rem;font-weight:700;margin-bottom:0.5rem;color:var(--navy);}
+.confirm-box p{font-size:0.84rem;color:var(--muted);margin-bottom:1.25rem;line-height:1.5;}
+.confirm-btns{display:flex;gap:0.65rem;}
+.confirm-yes,.confirm-no{flex:1;padding:0.75rem;border-radius:7px;border:1.5px solid;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;transition:all 0.15s;}
+.confirm-yes{background:var(--no-lt);color:var(--no);border-color:#e8b0b0;}
+.confirm-yes:hover{background:var(--no);color:white;}
+.confirm-no{background:var(--blue-lt);color:var(--blue);border-color:#a0c8ef;}
+.confirm-no:hover{background:var(--blue);color:white;}
+
+/* EDGE BADGE */
+.edge-badge{display:inline-flex;align-items:center;gap:0.3rem;background:#fff3e0;color:#e65100;border:1px solid #ffcc80;border-radius:4px;font-size:0.68rem;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;padding:0.15rem 0.5rem;margin-bottom:0.6rem;}
+
+/* TRAIL */
+.trail-wrap{margin-top:1.5rem;}
+.trail-section-title{font-size:0.72rem;font-weight:700;letter-spacing:0.7px;text-transform:uppercase;color:var(--muted);margin-bottom:0.85rem;}
+.trail-gate-group{margin-bottom:1rem;}
+.trail-gate-header{font-size:0.68rem;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;padding-left:0.65rem;border-left:3px solid var(--border);}
+.trail-log{display:flex;flex-direction:column;gap:0.45rem;}
+.trail-entry{background:white;border:1px solid var(--border);border-radius:8px;padding:0.6rem 0.9rem;display:flex;align-items:flex-start;gap:0.75rem;animation:popIn 0.2s ease;box-shadow:0 1px 4px rgba(12,31,61,0.05);}
+.trail-entry-num{font-family:'Sora',sans-serif;font-size:0.65rem;font-weight:700;color:var(--muted);min-width:20px;margin-top:2px;flex-shrink:0;}
+.trail-entry-body{flex:1;min-width:0;}
+.trail-entry-q{font-size:0.78rem;color:var(--muted);line-height:1.4;margin-bottom:0.2rem;}
+.trail-entry-a{font-size:0.82rem;font-weight:700;line-height:1.3;}
+.trail-entry-a.yes{color:var(--yes);}
+.trail-entry-a.no{color:var(--no);}
+.trail-entry-a.sub{color:var(--teams);}
+@keyframes popIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* LEGEND */
+.legend{margin-top:2rem;background:white;border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.25rem;}
+.legend h3{font-family:'Sora',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.7px;text-transform:uppercase;color:var(--muted);margin-bottom:0.9rem;}
+.legend-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0.6rem;}
+.legend-item{display:flex;align-items:center;gap:0.6rem;font-size:0.78rem;font-weight:500;}
+.legend-icon{width:26px;height:26px;flex-shrink:0;border-radius:6px;display:flex;align-items:center;justify-content:center;}
+.legend-icon img{width:22px;height:22px;object-fit:contain;}
+
+/* RULE BAR */
+.rule-bar{background:var(--navy);color:rgba(255,255,255,0.82);padding:1.3rem 1.5rem;font-size:0.83rem;line-height:2;text-align:center;margin-top:1.5rem;border-radius:var(--radius);box-shadow:0 4px 20px rgba(12,31,61,0.2);border:1.5px solid rgba(255,255,255,0.08);}
+.rule-bar strong{color:white;font-size:0.88rem;}
+.rule-bar-title{font-family:'Sora',sans-serif;font-size:0.67rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:0.55rem;}
+.rule-bar-rows{display:flex;flex-direction:column;gap:0.1rem;}
+.rule-bar-row{display:flex;align-items:center;justify-content:center;gap:0.5rem;flex-wrap:nowrap;white-space:nowrap;}
+.rule-dot{color:rgba(255,255,255,0.25);flex-shrink:0;}
+
+/* WIIFM */
+.wiifm-section{border-top:1px solid var(--border);padding-top:0.9rem;margin-top:0.5rem;margin-bottom:1rem;}
+.wiifm-label{font-size:0.68rem;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--loop);margin-bottom:0.45rem;}
+.wiifm-text{font-size:0.83rem;color:var(--text);line-height:1.6;padding:0.65rem 0.85rem;background:var(--loop-lt);border-radius:6px;border-left:3px solid var(--loop);}
+
+@media(max-width:480px){
+  .yn-btns{grid-template-columns:1fr;}
+  .legend-grid{grid-template-columns:1fr 1fr;}
+  .result-actions{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>MS 365 Communication Guide</h1>
+    </div>
+    <button class="restart-btn" onclick="confirmRestart()">↺ Restart</button>
+  </div>
+</header>
+
+<div class="progress-bar-wrap">
+  <div class="progress-inner">
+    <span class="progress-label" id="prog-label">Getting started</span>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
+</div>
+
+<main>
+  <div id="card-area"></div>
+  <div class="trail-wrap" id="trail"></div>
+
+  <div class="legend">
+    <h3>Tool Reference</h3>
+    <div class="legend-grid" id="legend-grid"></div>
+  </div>
+
+  <div class="rule-bar">
+    <div class="rule-bar-title">🧭 Quick Reference Rules</div>
+    <div class="rule-bar-rows">
+      <div class="rule-bar-row">
+        <span><strong>Inner Loop</strong> (Your Direct Team) → Teams &amp; Loop</span>
+        <span class="rule-dot">·</span>
+        <span><strong>Outer Loop</strong> (Cross-Org) → Viva Engage</span>
+      </div>
+      <div class="rule-bar-row">
+        <span><strong>Formal / External</strong> → Outlook</span>
+      </div>
+      <div class="rule-bar-row">
+        <span>5+ Chat Replies → Call</span>
+        <span class="rule-dot">·</span>
+        <span>Action Needed → Email</span>
+        <span class="rule-dot">·</span>
+        <span>Files → Always Share a Link, Never Attach</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="confirm-overlay" id="confirm-overlay" style="display:none">
+  <div class="confirm-box">
+    <h3>Start over?</h3>
+    <p>Your current decision path and answers will be cleared.</p>
+    <div class="confirm-btns">
+      <button class="confirm-yes" onclick="doRestart()">Yes, start over</button>
+      <button class="confirm-no" onclick="closeConfirm()">Keep going</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+//  BRANDED APP ICONS — inline SVG data URIs
+//  Brand-accurate colors with white symbols
+// ─────────────────────────────────────────────
+function svgUri(svgContent) {
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgContent);
+}
+
+const ICONS = {
+  teams: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="10" fill="#464EB8"/>
+    <circle cx="30" cy="14" r="5" fill="white" opacity="0.95"/>
+    <path d="M20 20h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" fill="white" opacity="0.9"/>
+    <circle cx="18" cy="19" r="4.5" fill="white"/>
+    <path d="M9 24a2 2 0 0 1 2-2h9v9a4 4 0 0 1-4 4h-5a2 2 0 0 1-2-2v-9z" fill="white" opacity="0.75"/>
+    <path d="M22 26h8M22 29h5" stroke="#464EB8" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>`),
+
+  teamsChannel: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="10" fill="#464EB8"/>
+    <rect x="9" y="13" width="30" height="20" rx="3" fill="none" stroke="white" stroke-width="2.5"/>
+    <path d="M9 19h30" stroke="white" stroke-width="2"/>
+    <path d="M17 25h14M17 30h9" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M15 33l-3 6" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M33 33l3 6" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+  </svg>`),
+
+  teamsDM: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="10" fill="#464EB8"/>
+    <path d="M9 13h30a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H21l-8 5v-5H9a2 2 0 0 1-2-2V15a2 2 0 0 1 2-2z" fill="white" opacity="0.92"/>
+    <path d="M15 22h18M15 27h11" stroke="#464EB8" stroke-width="2.2" stroke-linecap="round"/>
+  </svg>`),
+
+  teamsCall: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="10" fill="#b4009e"/>
+    <path d="M15 17a2 2 0 0 1 2-2h3l4 7-3 3c2 3 5 6 8 7l3-3 7 4v3a2 2 0 0 1-2 2C22 38 15 26 15 17z" fill="white"/>
+    <path d="M30 13a9 9 0 0 1 0 12M34 10a14 14 0 0 1 0 18" stroke="white" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+  </svg>`),
+
+  outlook: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="10" fill="#0078d4"/>
+    <rect x="7" y="13" width="34" height="23" rx="3" fill="none" stroke="white" stroke-width="2.5"/>
+    <path d="M7 18l17 12 17-12" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </svg>`),
+
+  outlookCalendar: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="10" fill="#0078d4"/>
+    <rect x="7" y="10" width="34" height="30" rx="3" fill="none" stroke="white" stroke-width="2.5"/>
+    <path d="M7 19h34M16 10v9M32 10v9" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <path d="M16 26h5v5h-5zM23 26h5v5h-5z" fill="white" opacity="0.85"/>
+  </svg>`),
+
+  loop: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="10" fill="#008272"/>
+    <path d="M24 9C15.2 9 8 16.2 8 25s7.2 14 16 14c4.1 0 7.8-1.5 10.6-4" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M24 9c8.8 0 16 7.2 16 16 0 3.5-1.1 6.7-3 9.3" stroke="white" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.6"/>
+    <path d="M36 20l4-4-4-4" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </svg>`),
+
+  sharepoint: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="10" fill="#217346"/>
+    <circle cx="19" cy="20" r="9" fill="none" stroke="white" stroke-width="2.5"/>
+    <circle cx="19" cy="20" r="3" fill="white"/>
+    <circle cx="33" cy="15" r="6" fill="white" opacity="0.85"/>
+    <circle cx="33" cy="33" r="6" fill="white" opacity="0.85"/>
+    <path d="M27 18l-5 4M27 30l-5-4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  </svg>`),
+
+  viva: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="10" fill="#c55a11"/>
+    <circle cx="24" cy="24" r="7" fill="white"/>
+    <circle cx="24" cy="8" r="3.5" fill="white" opacity="0.85"/>
+    <circle cx="24" cy="40" r="3.5" fill="white" opacity="0.85"/>
+    <circle cx="8" cy="24" r="3.5" fill="white" opacity="0.85"/>
+    <circle cx="40" cy="24" r="3.5" fill="white" opacity="0.85"/>
+    <path d="M24 11.5v5M24 31.5v5M11.5 24h5M31.5 24h5" stroke="white" stroke-width="2" opacity="0.5"/>
+  </svg>`),
+
+  phone: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="10" fill="#5a3e8a"/>
+    <path d="M15 17a2 2 0 0 1 2-2h3l4 7-3 3c2 3 5 6 8 7l3-3 7 4v3a2 2 0 0 1-2 2C22 38 15 26 15 17z" fill="white"/>
+  </svg>`),
+};
+
+// ─────────────────────────────────────────────
+//  RESULTS
+// ─────────────────────────────────────────────
+const R = {
+  teamsDM: {
+    tool: 'Teams Chat (DM)', icon: ICONS.teamsDM,
+    color: '#464EB8', light: '#eaebf8', checkBg: '#464EB8',
+    tagline: 'Inner loop · fast · internal · conversational',
+    reasons: [
+      'Urgent situation within your direct working circle',
+      'Simple question — no extended back-and-forth needed',
+      'No formal record required; content is ephemeral by design'
+    ],
+    wiifm: 'You get a faster answer without clogging anyone\'s inbox. No email chain to manage, no reply-all risk — just a direct line to the person you need, right now.',
+    whyNot: 'Not email — no audit trail needed here. Not a Channel post — no project group context required for this exchange.',
+    rule: '💡 5 replies without resolution → move to a call. Teams DM is a hallway conversation, not a filing system.'
+  },
+  teamsCall: {
+    tool: 'Teams Call / Meet Now', icon: ICONS.teamsCall,
+    color: '#b4009e', light: '#f7e0f5', checkBg: '#b4009e',
+    tagline: 'High-bandwidth · immediate · resolves ambiguity',
+    reasons: [
+      'Urgent and requires real discussion, not just a quick answer',
+      'Tone, nuance, or emotional weight matters in this exchange',
+      'Would take more than 3 messages to resolve in chat'
+    ],
+    wiifm: 'You resolve in 5 minutes what would otherwise take a 20-message thread and two missed interpretations. A call now saves an hour of cleanup later.',
+    whyNot: 'Not chat — typing this out loses nuance and takes too long. Not email — this needs real-time resolution, not an async thread.',
+    rule: '💡 The 3-message rule: 3 deep without resolution → stop typing and call. Synchronous beats asynchronous for complexity.'
+  },
+  phoneExternal: {
+    tool: 'Phone / Email', icon: ICONS.phone,
+    color: '#5a3e8a', light: '#ede8f7', checkBg: '#5a3e8a',
+    tagline: 'Urgent + external — never assume Teams access',
+    reasons: [
+      'Recipient is external and may not have Teams access',
+      'Urgency demands immediate contact — don\'t risk a missed notification',
+      'Phone is the universal fallback for time-critical external comms'
+    ],
+    wiifm: 'You eliminate the risk of a critical message going unseen because the recipient wasn\'t in your Teams tenant. Phone first means no surprises, no delays, no excuses.',
+    whyNot: 'Not Teams — never assume external parties are in your tenant. Not just email if truly urgent — email is asynchronous.',
+    rule: '💡 Confirm first. Unconfirmed: phone, then follow up with email for the record.',
+    isEdge: true
+  },
+  outlookEmailFormal: {
+    tool: 'Outlook Email', icon: ICONS.outlook,
+    color: '#0078d4', light: '#deedf9', checkBg: '#0078d4',
+    tagline: 'Formal loop · archival · cross-boundary',
+    reasons: [
+      'External recipient, or formal decision requiring a documented record',
+      'Creates a legally discoverable audit trail',
+      'Reaches anyone — inside or outside your Teams environment'
+    ],
+    wiifm: 'You have a timestamped, searchable record of what was said and agreed. When a decision is questioned six months later, your email is the single source of truth.',
+    whyNot: 'Not Teams — external recipients may not have access. Not Viva — this is formal and boundary-crossing, not community-facing.',
+    rule: '💡 Share files via SharePoint link — never attach. One source of truth, no version chaos.'
+  },
+  outlookEmailFile: {
+    tool: 'SharePoint / OneDrive Link', icon: ICONS.sharepoint,
+    color: '#217346', light: '#d6eedd', checkBg: '#217346',
+    tagline: 'File is finalized — share the link, not the file',
+    reasons: [
+      'Content is complete — no further co-editing required',
+      'A link maintains a single version of truth, no attachment sprawl',
+      'Deliver via Outlook or Teams chat depending on your audience'
+    ],
+    wiifm: 'Everyone always has the right version. No more "which file did you send?" confusion, no inbox bloat, and no risk of someone editing a stale copy they downloaded three weeks ago.',
+    whyNot: 'Not an email attachment — attachments create version chaos and inbox bloat. Not Loop — file is done; Loop is for content still in progress.',
+    rule: '💡 Never email a file as an attachment. A SharePoint link keeps version control intact and saves everyone\'s inbox.',
+    isEdge: true
+  },
+  loop: {
+    tool: 'Microsoft Loop', icon: ICONS.loop,
+    color: '#008272', light: '#d4efeb', checkBg: '#008272',
+    tagline: 'Living content · syncs everywhere · still evolving',
+    reasons: [
+      'Content is collaborative and will continue to change over time',
+      'Loop components sync live across Teams, Outlook, and OneNote',
+      'Eliminates the "which version?" problem for active working docs'
+    ],
+    wiifm: 'Your working document lives in one place and updates for everyone simultaneously — no sending revised drafts, no merging conflicting edits, no version v7_FINAL_revised2. You spend less time managing files and more time doing the actual work.',
+    whyNot: 'Not an emailed Word doc with tracked changes — that\'s the exact habit Loop replaces. Not SharePoint alone — SharePoint stores finished work; Loop is for active co-creation.',
+    rule: '💡 Work in Loop. Store in SharePoint. Emailing a doc with tracked changes? That\'s your sign to switch.'
+  },
+  outlookEmailSensitive: {
+    tool: 'Outlook Email', icon: ICONS.outlook,
+    color: '#0078d4', light: '#deedf9', checkBg: '#0078d4',
+    tagline: 'Sensitive content — controlled access only',
+    reasons: [
+      'Personnel, legal, financial, or regulated content requires explicit recipients',
+      'Teams channels have fluid membership — email keeps access tightly scoped',
+      'Creates a formal, discoverable record with named accountability'
+    ],
+    wiifm: 'You control exactly who sees what. Sensitive information reaches only the named recipients, with a clear audit trail — protecting both the people involved and the organization.',
+    whyNot: 'Not a Teams Channel — membership isn\'t tightly controlled enough for sensitive content. Not Viva Engage — Viva is open to the whole org with no access control.',
+    rule: '💡 For eDiscovery or retention requirements, email provides a safer, more governable footprint than Teams or Viva posts.'
+  },
+  outlookEmailSensitiveLargeAud: {
+    tool: 'Targeted Outlook Email', icon: ICONS.outlook,
+    color: '#0078d4', light: '#deedf9', checkBg: '#0078d4',
+    tagline: 'Large audience + sensitive — not Viva Engage',
+    reasons: [
+      'Viva Engage is org-wide and open — wrong channel for sensitive content',
+      'Targeted email distribution list maintains confidentiality',
+      'Sensitive content to large groups still requires controlled access'
+    ],
+    wiifm: 'You reach the right people with sensitive information without exposing it to the whole organization. A distribution list keeps you in control of who receives what — and your legal team will thank you.',
+    whyNot: 'Not Viva Engage — Viva is public within the org and cannot be access-controlled. Not a Teams channel — too informal for sensitive org-wide comms.',
+    rule: '💡 Org restructuring, HR policy, financial updates to a department → targeted email. Never Viva.',
+    isEdge: true
+  },
+  outlookCalendar: {
+    tool: 'Outlook Calendar', icon: ICONS.outlookCalendar,
+    color: '#0078d4', light: '#deedf9', checkBg: '#0078d4',
+    tagline: 'Time blocking · shared commitment · structured',
+    reasons: [
+      'Requires people to reserve dedicated time on their calendar',
+      'Creates a visible, shared commitment across all participants',
+      'Centralizes agenda, dial-in info, and pre-reads in one place'
+    ],
+    wiifm: 'Your meeting has a guaranteed time slot, everyone has the agenda in advance, and there\'s one place for all the context. Fewer "what was this about again?" moments, better use of everyone\'s time.',
+    whyNot: 'Not a Teams message — a message doesn\'t create a calendar hold. Not email alone — email without a calendar invite gets forgotten.',
+    rule: '💡 Never send a blank calendar invite. Always include an agenda. Consider a Loop page for collaborative meeting notes.'
+  },
+  vivaEngage: {
+    tool: 'Viva Engage', icon: ICONS.viva,
+    color: '#c55a11', light: '#fce9d8', checkBg: '#c55a11',
+    tagline: 'Outer loop · org-wide town square · open',
+    reasons: [
+      'Audience spans beyond your direct team — outer loop by nature',
+      'Content is non-sensitive and benefits from broad visibility',
+      'Designed for culture, knowledge sharing, AMAs, and open dialogue'
+    ],
+    wiifm: 'Your idea, win, or question reaches people across the org who you\'d never have emailed — and they can respond, react, and build on it. Viva turns isolated pockets of knowledge into shared organizational intelligence.',
+    whyNot: 'Not a Teams Channel — this audience goes beyond a single team. Not a broadcast email — creates reply-all risk and inbox noise for this audience.',
+    rule: '💡 Viva ≠ Teams Channel. Viva is open to the whole org — no invite needed. Use it to connect silos, not manage projects.'
+  },
+  loopActionItems: {
+    tool: 'Loop Task Component', icon: ICONS.loop,
+    color: '#008272', light: '#d4efeb', checkBg: '#008272',
+    tagline: 'Post-meeting · action items · persistent tracking',
+    reasons: [
+      'Action items from a meeting need a persistent, collaborative home',
+      'Loop task components sync across Teams and Outlook in real time',
+      'Avoids burying action items in email threads where they get lost'
+    ],
+    wiifm: 'Action items don\'t disappear into a meeting recap email no one re-opens. They live in a shared, always-current space where progress is visible — and accountability is built in from the start.',
+    whyNot: 'Not email — action items buried in a thread get missed. Not a Teams chat message — chat has no accountability or persistent tracking.',
+    rule: '💡 Post-meeting follow-ups don\'t belong in email. Embed a Loop page in the Teams channel or calendar invite to keep actions visible.',
+    isEdge: true
+  },
+  outlookEmailAction: {
+    tool: 'Outlook Email', icon: ICONS.outlook,
+    color: '#0078d4', light: '#deedf9', checkBg: '#0078d4',
+    tagline: 'Action required — email creates accountability',
+    reasons: [
+      'Someone needs to do something as a result of this message',
+      'Email creates a trackable, assignable accountability trail',
+      'Teams messages scroll off; email persists with a clear ask'
+    ],
+    wiifm: 'Your ask doesn\'t get buried in a scrolling chat window. Email creates a formal record of what was requested, by whom, and by when — giving you a clear thread to follow up on if needed.',
+    whyNot: 'Not Teams chat — messages get buried and don\'t carry the same accountability signal. Not Viva — Viva is for awareness, not task assignment.',
+    rule: '💡 Lead with the ask and deadline in the first line. Buried action items are ignored action items.'
+  },
+  teamsChannel: {
+    tool: 'Teams Channel Post', icon: ICONS.teamsChannel,
+    color: '#464EB8', light: '#eaebf8', checkBg: '#464EB8',
+    tagline: 'Inner loop · threaded · persistent · project-scoped',
+    reasons: [
+      'Defined project team or working group needs threaded context',
+      'Channel posts are searchable and survive personnel changes',
+      'Better than group DM — discussion doesn\'t scroll off history'
+    ],
+    wiifm: 'New team members can get up to speed by searching the channel rather than asking everyone to recap. The project\'s institutional memory is built automatically, not lost when someone leaves.',
+    whyNot: 'Not a DM group — DMs are ephemeral and don\'t build a searchable team record. Not email — this is inner loop; email is for formal or external comms.',
+    rule: '💡 Channel = your inner loop\'s bulletin board. Anything the team needs to find later goes here. DMs for conversations that don\'t outlive the moment.'
+  },
+  teamsDMFinal: {
+    tool: 'Teams Chat (DM)', icon: ICONS.teamsDM,
+    color: '#464EB8', light: '#eaebf8', checkBg: '#464EB8',
+    tagline: 'Inner loop · informal · no record needed',
+    reasons: [
+      'One-on-one or small group internal exchange',
+      'Conversational and low-stakes — no formal record needed',
+      'Fastest path to a quick, direct internal response'
+    ],
+    wiifm: 'You keep the conversation where it belongs — fast, direct, and out of everyone else\'s inbox. No email thread, no noise for bystanders, no formality overhead for a simple exchange.',
+    whyNot: 'Not email — too formal for this; no record or external delivery needed. Not a Channel — no project group needs to see this exchange.',
+    rule: '💡 Treat DM as ephemeral. Needs a record or action → use email. Could embarrass you if forwarded → pick up the phone.'
+  },
+  externalTeams: {
+    tool: 'Shared Teams Channel (Guest)', icon: ICONS.teamsChannel,
+    color: '#464EB8', light: '#eaebf8', checkBg: '#464EB8',
+    tagline: 'Recurring external partner — confirmed Teams guest',
+    reasons: [
+      'External party is a long-term collaborator with confirmed Teams guest access',
+      'Ongoing project warrants a persistent, structured collaboration space',
+      'Avoids email thread sprawl for sustained working relationships'
+    ],
+    wiifm: 'You work with your external partner in the same shared space your internal team uses — fewer email chains, one place for files and context, and a collaboration experience that feels seamless rather than siloed.',
+    whyNot: 'Not standard Outlook alone — email thread sprawl becomes unmanageable for ongoing collaboration. Only valid when guest access is verified and confirmed.',
+    rule: '💡 Verify guest access before assuming. If unconfirmed → Outlook. A shared channel only works when both sides are set up.',
+    isEdge: true
+  },
+  replyAll: {
+    tool: 'Teams Channel or DM', icon: ICONS.teams,
+    color: '#464EB8', light: '#eaebf8', checkBg: '#464EB8',
+    tagline: 'Break the reply-all chain — migrate to Teams',
+    reasons: [
+      'Only one person needs your response — not the whole CC list',
+      'Continued reply-all creates noise for everyone unnecessarily copied',
+      'Internal iterative discussion belongs in Teams, not an email chain'
+    ],
+    wiifm: 'You spare your colleagues an inbox notification they didn\'t need, and move the conversation to a space designed for it. One short redirect message is all it takes to permanently improve how this discussion runs.',
+    whyNot: 'Not reply-all to the email chain — you\'re creating inbox noise for people who don\'t need it. Break the chain here.',
+    rule: '💡 Reply briefly to the email: "Moving this to Teams for easier discussion" — then open the right channel or DM.',
+    isEdge: true
+  }
+};
+
+// ─────────────────────────────────────────────
+//  DECISION TREE NODES — 4-Gate Structure
+// ─────────────────────────────────────────────
+const NODES = {
+  // GATE 1
+  q1:  { step:1,  total:11, gate:'Gate 1 — File or Message?',   q:'Is this communication primarily about a file or document?',                                hint:'The file is the main payload — a report, deck, draft, or any attachment you\'d normally email.',                                                    type:'yn',  yes:'q1b',                             no:'q2' },
+  q1b: { step:2,  total:11, gate:'Gate 1 — File or Message?',   q:'Is the file finalized — or still actively evolving?',                                       hint:'Finalized = complete, no more co-editing. Evolving = multiple people still contributing.',                                                          type:'sub', options:[{label:'Finalized — share for reference',sub:'No further input needed',icon:'✅',next:'r:outlookEmailFile'},{label:'Still evolving — needs co-editing',sub:'Multiple contributors still working on it',icon:'✏️',next:'r:loop'}] },
+  // GATE 2
+  q2:  { step:3,  total:11, gate:'Gate 2 — Outlook or Teams?',  q:'Is the recipient external to your organization?',                                            hint:'External = clients, vendors, partners, or anyone outside your company\'s Microsoft tenant.',                                                          type:'yn',  yes:'q2b',                             no:'q3' },
+  q2b: { step:4,  total:11, gate:'Gate 2 — Outlook or Teams?',  q:'Is this a recurring external collaborator already confirmed in your Teams environment?',     hint:'Long-running vendor or partner projects may warrant a shared Teams channel — but only if access is confirmed.',                                      type:'yn',  yes:'r:externalTeams',                 no:'r:outlookEmailFormal', isEdge:true },
+  q3:  { step:4,  total:11, gate:'Gate 2 — Outlook or Teams?',  q:'Does it require a formal record, or contain sensitive/regulated content?',                   hint:'Formal record = decision, agreement, audit trail. Sensitive = personnel, legal, financial, compliance.',                                              type:'yn',  yes:'q3b',                             no:'q4' },
+  q3b: { step:5,  total:11, gate:'Gate 2 — Outlook or Teams?',  q:'Is this going to a large internal audience — department-wide or broader?',                   hint:'Large audience + sensitive content is never a Viva Engage situation. Viva is open to the whole org with no access control.',                          type:'yn',  yes:'r:outlookEmailSensitiveLargeAud', no:'r:outlookEmailSensitive', isEdge:true },
+  q4:  { step:5,  total:11, gate:'Gate 2 — Outlook or Teams?',  q:'Does it require a scheduled meeting — people need to block time?',                           hint:'Any communication that requires a shared calendar commitment from one or more people.',                                                                type:'yn',  yes:'r:outlookCalendar',               no:'q5' },
+  // GATE 3
+  q5:  { step:6,  total:11, gate:'Gate 3 — Which Teams tool?',  q:'Is the audience beyond your direct team — cross-functional or org-wide?',                    hint:'Outer loop = people you don\'t work with daily. Inner loop = your direct project team or working group.',                                             type:'yn',  yes:'q5b',                             no:'q6' },
+  q5b: { step:7,  total:11, gate:'Gate 3 — Which Teams tool?',  q:'Is the content non-sensitive and appropriate for full org visibility?',                       hint:'Viva Engage is open to the entire org — no invitation, no access control.',                                                                           type:'yn',  yes:'r:vivaEngage',                   no:'r:outlookEmailSensitiveLargeAud' },
+  q6:  { step:7,  total:11, gate:'Gate 3 — Which Teams tool?',  q:'Is it urgent — needs a response within the hour?',                                           hint:'Would a delay on this message block work from moving forward?',                                                                                        type:'yn',  yes:'q6b',                             no:'q7' },
+  q6b: { step:8,  total:11, gate:'Gate 3 — Which Teams tool?',  q:'Quick question or needs real discussion?',                                                   hint:'Would this take more than 3 back-and-forth messages to resolve in chat?',                                                                              type:'sub', options:[{label:'Quick question',sub:'A direct answer is all I need',icon:'⚡',next:'r:teamsDM'},{label:'Needs real discussion',sub:'Complex or requires back-and-forth',icon:'🗣',next:'r:teamsCall'}] },
+  q7:  { step:8,  total:11, gate:'Gate 3 — Which Teams tool?',  q:'Is this a post-meeting follow-up or action item assignment?',                                 hint:'Meeting notes and action items get buried in email or chat — they need a persistent, live home.',                                                      type:'yn',  yes:'r:loopActionItems',               no:'q8', isEdge:true },
+  q8:  { step:9,  total:11, gate:'Gate 3 — Which Teams tool?',  q:'Is this ongoing collaboration on a living document or shared workspace?',                     hint:'Content multiple people co-author, annotate, or reference continuously — not a one-time share.',                                                       type:'yn',  yes:'r:loop',                          no:'q9' },
+  q9:  { step:10, total:11, gate:'Gate 3 — Which Teams tool?',  q:'Does the recipient need to take a specific action as a result?',                              hint:'Action required = accountability matters. FYI only = awareness is the goal.',                                                                          type:'yn',  yes:'q9b',                             no:'q10' },
+  q9b: { step:11, total:11, gate:'Gate 3 — Which Teams tool?',  q:'Is the action needed from your direct inner-loop team?',                                      hint:'Inner loop = people you work with daily. Broader = cross-team accountability.',                                                                         type:'yn',  yes:'r:loopActionItems',               no:'r:outlookEmailAction' },
+  // GATE 4
+  q10: { step:11, total:11, gate:'Gate 4 — DM or Channel?',     q:'Is this for a defined project team — context should be searchable and threaded?',             hint:'Channel = persistent, searchable, survives personnel changes. DM = conversational, ephemeral.',                                                        type:'yn',  yes:'r:teamsChannel',                 no:'q11' },
+  q11: { step:11, total:11, gate:'Gate 4 — DM or Channel?',     q:'Are you responding to an email thread where only one person needs your reply?',               hint:'The reply-all trap — internal back-and-forth buried in an email chain that should move to Teams.',                                                     type:'yn',  yes:'r:replyAll',                     no:'r:teamsDMFinal', isEdge:true },
+};
+
+// ─────────────────────────────────────────────
+//  LEGEND DATA
+// ─────────────────────────────────────────────
+const LEGEND_ITEMS = [
+  { icon: ICONS.teamsDM,        label: 'Teams Chat (DM)',       bg: '#464EB8' },
+  { icon: ICONS.teamsCall,      label: 'Teams Call',            bg: '#b4009e' },
+  { icon: ICONS.teamsChannel,   label: 'Teams Channel',         bg: '#464EB8' },
+  { icon: ICONS.outlook,        label: 'Outlook Email',         bg: '#0078d4' },
+  { icon: ICONS.outlookCalendar,label: 'Outlook Calendar',      bg: '#0078d4' },
+  { icon: ICONS.viva,           label: 'Viva Engage',           bg: '#c55a11' },
+  { icon: ICONS.loop,           label: 'Microsoft Loop',        bg: '#008272' },
+  { icon: ICONS.sharepoint,     label: 'SharePoint / OneDrive', bg: '#217346' },
+  { icon: ICONS.phone,          label: 'Phone / Direct',        bg: '#5a3e8a' },
+];
+
+// ─────────────────────────────────────────────
+//  STATE
+// ─────────────────────────────────────────────
+let current = 'intro';
+let trail = [];
+
+// ─────────────────────────────────────────────
+//  GATE HELPERS
+// ─────────────────────────────────────────────
+function gateNum(gate) {
+  if (!gate) return 0;
+  const m = gate.match(/Gate (\d)/);
+  return m ? parseInt(m[1]) : 0;
+}
+function gateStepperHTML(n) {
+  return [1,2,3,4].map(i => {
+    const cls = i < n ? 'done' : i === n ? 'active' : '';
+    return `<div class="gate-step ${cls}"></div>`;
+  }).join('');
+}
+function gatePillHTML(gate) {
+  if (!gate) return '';
+  const n = gateNum(gate);
+  const icons = ['','📄','📬','💬','🔀'];
+  return `<div class="gate-pill gate-${n}">${icons[n]} ${gate}</div>`;
+}
+
+// ─────────────────────────────────────────────
+//  RENDER
+// ─────────────────────────────────────────────
+function render() {
+  if (current === 'intro') { renderIntro(); return; }
+  if (current.startsWith('r:')) { renderResult(current.slice(2)); return; }
+  const node = NODES[current];
+  updateProgress(node.step, node.total, false);
+  renderTrail();
+  const n = gateNum(node.gate);
+  const edgeBadge = node.isEdge ? `<div class="edge-badge">⚠ Edge Case</div>` : '';
+  const header = `<div class="gate-stepper">${gateStepperHTML(n)}</div>${gatePillHTML(node.gate)}${edgeBadge}
+    <div class="q-meta"><div class="q-num">${node.step}</div><span class="q-step">Step ${node.step} of ${node.total}</span></div>
+    <div class="q-text">${node.q}</div><div class="q-hint">${node.hint}</div>`;
+  const area = document.getElementById('card-area');
+  if (node.type === 'yn') {
+    area.innerHTML = `<div class="q-card">${header}<div class="yn-btns">
+      <button class="yn-btn yes" onclick="choose('yes')">✓ Yes</button>
+      <button class="yn-btn no" onclick="choose('no')">✗ No</button>
+    </div></div>`;
+  } else {
+    const opts = node.options.map((o, i) =>
+      `<button class="sub-btn" onclick="chooseSub(${i})">
+        <span class="sub-icon">${o.icon}</span>
+        <span class="sub-label">${o.label}<small>${o.sub}</small></span>
+      </button>`).join('');
+    area.innerHTML = `<div class="q-card">${header}<div class="sub-btns">${opts}</div></div>`;
+  }
+}
+
+function renderIntro() {
+  updateProgress(0, 11, false);
+  document.getElementById('trail').innerHTML = '';
+  document.getElementById('card-area').innerHTML = `
+    <div class="intro-card">
+      <div class="intro-header">
+        <h2>Which MS 365 Tool Should I Use?</h2>
+        <p>Answer up to 11 questions across 4 decision gates</p>
+      </div>
+      <div class="intro-body">
+        <div class="intro-gates">
+          <div class="intro-gate">
+            <div class="intro-gate-num" style="background:#005a9e">1</div>
+            <div class="intro-gate-body">
+              <div class="intro-gate-title">📄 File or Message?</div>
+              <div class="intro-gate-desc">If this is about a file — share a link, never attach. Finalized → SharePoint. Still evolving → Loop.</div>
+            </div>
+          </div>
+          <div class="intro-gate">
+            <div class="intro-gate-num" style="background:#0078d4">2</div>
+            <div class="intro-gate-body">
+              <div class="intro-gate-title">📬 Outlook or Teams?</div>
+              <div class="intro-gate-desc">External, formal, sensitive, or needs a calendar hold → Outlook. Internal, conversational, inner loop → Teams.</div>
+            </div>
+          </div>
+          <div class="intro-gate">
+            <div class="intro-gate-num" style="background:#464EB8">3</div>
+            <div class="intro-gate-body">
+              <div class="intro-gate-title">💬 Which Teams tool?</div>
+              <div class="intro-gate-desc">Org-wide → Viva Engage. Urgent → DM or Call. Action items → Loop. Ongoing collaboration → Loop.</div>
+            </div>
+          </div>
+          <div class="intro-gate">
+            <div class="intro-gate-num" style="background:#008272">4</div>
+            <div class="intro-gate-body">
+              <div class="intro-gate-title">🔀 DM or Channel?</div>
+              <div class="intro-gate-desc">Project team needing a searchable thread → Channel. One-on-one or casual → DM.</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-start" onclick="startTree()">▶ Find the right tool</button>
+      </div>
+    </div>`;
+}
+
+function renderResult(key) {
+  const r = R[key];
+  updateProgress(11, 11, true);
+  renderTrail();
+  const reasons = r.reasons.map(x =>
+    `<li><span class="check" style="background:${r.checkBg}">✓</span><span>${x}</span></li>`).join('');
+  const edgeBadge = r.isEdge ? `<div class="edge-badge" style="margin-bottom:0.75rem">⚠ Edge Case Result</div>` : '';
+  const whyNot = r.whyNot ? `
+    <div class="why-not-section">
+      <div class="why-not-label">⚠ Common mistake to avoid</div>
+      <div class="why-not-text">${r.whyNot}</div>
+    </div>` : '';
+  document.getElementById('card-area').innerHTML = `
+    <div class="result-card">
+      <div class="result-header" style="background:${r.color}">
+        <div class="result-app-icon"><img src="${r.icon}" alt="${r.tool}"></div>
+        <div>
+          <div class="result-tool">${r.tool}</div>
+          <div class="result-tagline">${r.tagline}</div>
+        </div>
+      </div>
+      <div class="result-body">
+        <div class="gate-stepper" style="margin-bottom:1rem">
+          <div class="gate-step done"></div><div class="gate-step done"></div>
+          <div class="gate-step done"></div><div class="gate-step done"></div>
+        </div>
+        ${edgeBadge}
+        <div class="result-section-label">Why this tool</div>
+        <ul class="result-reasons">${reasons}</ul>
+        ${whyNot}
+        <div class="wiifm-section">
+          <div class="wiifm-label">✦ What's In It For Me?</div>
+          <div class="wiifm-text">${r.wiifm}</div>
+        </div>
+        <div class="pro-tip" style="background:${r.light};color:${r.color}">
+          <div class="pro-tip-label">💡 Pro Tip</div>
+          <div class="pro-tip-text">${r.rule.replace('💡 ', '')}</div>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button class="btn-restart" onclick="confirmRestart()">↺ Start Over</button>
+        <button class="btn-copy" id="copy-btn" onclick="copySummary('${key}')">⎘ Copy Summary</button>
+      </div>
+    </div>`;
+}
+
+function renderTrail() {
+  const el = document.getElementById('trail');
+  if (!trail.length) { el.innerHTML = ''; return; }
+  const groups = {};
+  const order = [];
+  trail.forEach((t, i) => {
+    const g = t.gate || 'Other';
+    if (!groups[g]) { groups[g] = []; order.push(g); }
+    groups[g].push({ ...t, idx: i });
+  });
+  const gateColors = {'Gate 1 — File or Message?':'#005a9e','Gate 2 — Outlook or Teams?':'#0078d4','Gate 3 — Which Teams tool?':'#464EB8','Gate 4 — DM or Channel?':'#008272'};
+  const html = order.map(g => {
+    const entries = groups[g].map(t => {
+      const cls = t.type === 'yes' ? 'yes' : t.type === 'no' ? 'no' : 'sub';
+      const icon = t.type === 'yes' ? '✓' : t.type === 'no' ? '✗' : '→';
+      return `<div class="trail-entry">
+        <div class="trail-entry-num">Q${t.idx+1}</div>
+        <div class="trail-entry-body">
+          <div class="trail-entry-q">${t.question}</div>
+          <div class="trail-entry-a ${cls}"><span style="margin-right:0.25rem">${icon}</span>${t.answer}</div>
+        </div>
+      </div>`;
+    }).join('');
+    const col = gateColors[g] || '#cdd8e8';
+    return `<div class="trail-gate-group">
+      <div class="trail-gate-header" style="border-left-color:${col}">${g}</div>
+      <div class="trail-log">${entries}</div>
+    </div>`;
+  }).join('');
+  el.innerHTML = `<div class="trail-section-title">Your Decision Path</div>${html}`;
+}
+
+function updateProgress(step, total, done) {
+  const pct = done ? 100 : total === 0 ? 0 : Math.round((step-1)/total*100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = done ? 'Complete ✓' : step === 0 ? 'Getting started' : `Step ${step} of ${total}`;
+}
+
+// ─────────────────────────────────────────────
+//  ACTIONS
+// ─────────────────────────────────────────────
+function startTree() { current = 'q1'; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+
+function choose(ans) {
+  const node = NODES[current];
+  trail.push({ type:ans, question:node.q, answer:ans==='yes'?'Yes':'No', gate:node.gate });
+  current = ans==='yes' ? node.yes : node.no;
+  render(); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function chooseSub(idx) {
+  const node = NODES[current];
+  const o = node.options[idx];
+  trail.push({ type:'sub', question:node.q, answer:o.label, gate:node.gate });
+  current = o.next;
+  render(); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function confirmRestart() {
+  if (trail.length > 0 || current !== 'intro') {
+    document.getElementById('confirm-overlay').style.display = 'flex';
+  }
+}
+
+function doRestart() {
+  closeConfirm(); trail = []; current = 'intro';
+  render(); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function closeConfirm() { document.getElementById('confirm-overlay').style.display = 'none'; }
+
+function copySummary(key) {
+  const r = R[key];
+  const lines = ['MS365 Communication Decision', '='.repeat(32), '', `Recommendation: ${r.tool}`, r.tagline, '', 'Decision Path:'];
+  trail.forEach((t, i) => {
+    const icon = t.type==='yes'?'✓':t.type==='no'?'✗':'→';
+    lines.push(`  Q${i+1}. ${t.question}`, `      ${icon} ${t.answer}`);
+  });
+  lines.push('', `Why ${r.tool}:`);
+  r.reasons.forEach(x => lines.push(`  • ${x}`));
+  if (r.whyNot) lines.push('', `Avoid: ${r.whyNot}`);
+  if (r.wiifm)  lines.push('', `What's In It For Me: ${r.wiifm}`);
+  lines.push('', `Pro Tip: ${r.rule.replace('💡 ', '')}`);;
+  navigator.clipboard.writeText(lines.join('\n')).then(() => {
+    const btn = document.getElementById('copy-btn');
+    if (btn) { btn.textContent='✓ Copied!'; btn.classList.add('copied'); setTimeout(()=>{ btn.textContent='⎘ Copy Summary'; btn.classList.remove('copied'); }, 2000); }
+  }).catch(() => alert('Copy failed — please select and copy manually.'));
+}
+
+// ─────────────────────────────────────────────
+//  INIT — build legend then render
+// ─────────────────────────────────────────────
+document.getElementById('legend-grid').innerHTML = LEGEND_ITEMS.map(item =>
+  `<div class="legend-item">
+    <div class="legend-icon" style="background:${item.bg}">
+      <img src="${item.icon}" alt="${item.label}">
+    </div>
+    ${item.label}
+  </div>`).join('');
+
+render();
+</script>
+</body>
+</html>
