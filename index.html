@@ -157,6 +157,27 @@ main{max-width:760px;margin:0 auto;padding:1.5rem 1rem 4rem;}
 .legend-icon{width:26px;height:26px;flex-shrink:0;border-radius:6px;display:flex;align-items:center;justify-content:center;}
 .legend-icon img{width:22px;height:22px;object-fit:contain;}
 
+
+/* SCENARIO MODE */
+.scenario-toggle{text-align:center;margin:0 0 1rem;}
+.scenario-toggle-btn{background:none;border:1.5px solid var(--blue);color:var(--blue);padding:0.4rem 1.1rem;border-radius:20px;font-size:0.78rem;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.15s;font-weight:600;}
+.scenario-toggle-btn:hover{background:var(--blue);color:white;}
+.scenario-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin-bottom:1.1rem;}
+.scenario-btn{background:white;border:1.5px solid var(--border);border-radius:10px;padding:0.75rem 0.85rem;text-align:left;cursor:pointer;transition:all 0.15s;font-family:'DM Sans',sans-serif;}
+.scenario-btn:hover{border-color:var(--blue);box-shadow:0 2px 10px rgba(0,120,212,0.12);transform:translateY(-1px);}
+.scenario-icon{font-size:1.4rem;margin-bottom:0.3rem;display:block;}
+.scenario-label{font-size:0.82rem;font-weight:700;color:var(--navy);display:block;line-height:1.3;}
+.scenario-sub{font-size:0.72rem;color:var(--muted);margin-top:0.15rem;display:block;}
+.scenario-divider{text-align:center;font-size:0.72rem;color:var(--muted);margin:0.25rem 0 0.75rem;letter-spacing:0.5px;}
+
+/* CONFIDENCE BADGE */
+.confidence-badge{display:inline-flex;align-items:center;gap:0.3rem;font-size:0.7rem;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;padding:0.25rem 0.65rem;border-radius:20px;margin-bottom:0.75rem;}
+.confidence-high{background:#d4efeb;color:#005c52;}
+.confidence-ctx{background:#fff3e0;color:#8a4500;}
+
+/* KEYBOARD NAV HINT */
+.kbd-hint{font-size:0.7rem;color:var(--muted);text-align:center;margin-top:0.6rem;letter-spacing:0.3px;}
+.kbd{display:inline-block;background:#f0f2f5;border:1px solid #c8cdd6;border-radius:4px;padding:0.05rem 0.35rem;font-family:monospace;font-size:0.68rem;color:var(--navy);}
 /* RULE BAR */
 .rule-bar{background:var(--navy);color:rgba(255,255,255,0.82);padding:1.3rem 1.5rem;font-size:0.83rem;line-height:2;text-align:center;margin-top:1.5rem;border-radius:var(--radius);box-shadow:0 4px 20px rgba(12,31,61,0.2);border:1.5px solid rgba(255,255,255,0.08);}
 .rule-bar strong{color:white;font-size:0.88rem;}
@@ -169,12 +190,50 @@ main{max-width:760px;margin:0 auto;padding:1.5rem 1rem 4rem;}
 .wiifm-section{border-top:1px solid var(--border);padding-top:0.9rem;margin-top:0.5rem;margin-bottom:1rem;}
 .wiifm-label{font-size:0.68rem;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--loop);margin-bottom:0.45rem;}
 .wiifm-text{font-size:0.83rem;color:var(--text);line-height:1.6;padding:0.65rem 0.85rem;background:var(--loop-lt);border-radius:6px;border-left:3px solid var(--loop);}
+/* RUNNER-UP */
+.runner-section{border-top:1px solid var(--border);padding-top:0.9rem;margin-top:0.5rem;margin-bottom:1rem;}
+.runner-label{font-size:0.68rem;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#7b5ea7;margin-bottom:0.45rem;}
+.runner-box{padding:0.65rem 0.85rem;background:#f3eeff;border-radius:6px;border-left:3px solid #7b5ea7;}
+.runner-tool{font-size:0.84rem;font-weight:700;color:#5a3e8a;margin-bottom:0.25rem;}
+.runner-why{font-size:0.8rem;color:var(--muted);line-height:1.55;}
 
 @media(max-width:480px){
   .yn-btns{grid-template-columns:1fr;}
   .legend-grid{grid-template-columns:1fr 1fr;}
   .result-actions{flex-direction:column;}
 }
+
+/* ORG SETTINGS */
+.settings-btn{background:none;border:1.5px solid rgba(255,255,255,0.35);color:rgba(255,255,255,0.85);padding:0.35rem 0.75rem;border-radius:20px;font-size:0.75rem;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:0.35rem;}
+.settings-btn:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.65);}
+.settings-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;align-items:center;justify-content:center;padding:1rem;}
+.settings-modal{background:white;border-radius:var(--radius);box-shadow:0 20px 60px rgba(0,0,0,0.25);width:100%;max-width:480px;overflow:hidden;max-height:90vh;display:flex;flex-direction:column;}
+.settings-modal-header{background:var(--navy);color:white;padding:1.1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;}
+.settings-modal-header h3{font-family:'Sora',sans-serif;font-size:0.95rem;font-weight:700;margin:0;}
+.settings-close{background:none;border:none;color:rgba(255,255,255,0.7);font-size:1.2rem;cursor:pointer;padding:0;line-height:1;}
+.settings-close:hover{color:white;}
+.settings-modal-body{padding:1.25rem;overflow-y:auto;}
+.settings-section-label{font-size:0.67rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:1rem 0 0.65rem;padding-bottom:0.35rem;border-bottom:1px solid var(--border);}
+.settings-section-label:first-child{margin-top:0;}
+.settings-tool-row{display:flex;align-items:center;justify-content:space-between;padding:0.55rem 0;border-bottom:1px solid #f4f5f7;}
+.settings-tool-info{display:flex;align-items:center;gap:0.65rem;}
+.settings-tool-icon{width:28px;height:28px;border-radius:6px;overflow:hidden;flex-shrink:0;}
+.settings-tool-icon img{width:100%;height:100%;}
+.settings-tool-name{font-size:0.84rem;font-weight:600;color:var(--navy);}
+.settings-tool-desc{font-size:0.72rem;color:var(--muted);}
+.toggle-wrap{position:relative;width:40px;height:22px;flex-shrink:0;}
+.toggle-wrap input{opacity:0;width:0;height:0;position:absolute;}
+.toggle-slider{position:absolute;inset:0;background:#c8cdd6;border-radius:11px;cursor:pointer;transition:0.2s;}
+.toggle-slider:before{content:'';position:absolute;width:16px;height:16px;left:3px;top:3px;background:white;border-radius:50%;transition:0.2s;}
+.toggle-wrap input:checked + .toggle-slider{background:var(--blue);}
+.toggle-wrap input:checked + .toggle-slider:before{transform:translateX(18px);}
+.settings-footer{padding:1rem 1.25rem;border-top:1px solid var(--border);display:flex;gap:0.65rem;}
+.settings-apply{flex:1;padding:0.7rem;background:var(--blue);color:white;border:none;border-radius:7px;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;}
+.settings-apply:hover{background:var(--blue-dk);}
+.settings-reset{padding:0.7rem 1rem;background:none;border:1.5px solid var(--border);color:var(--muted);border-radius:7px;font-family:'DM Sans',sans-serif;font-size:0.88rem;cursor:pointer;}
+.settings-reset:hover{border-color:var(--no);color:var(--no);}
+.unlicensed-badge{font-size:0.65rem;font-weight:700;background:#fff3e0;color:#8a4500;padding:0.15rem 0.45rem;border-radius:10px;margin-left:0.5rem;vertical-align:middle;}
+.unlicensed-note{display:none;font-size:0.72rem;color:#8a4500;background:#fff8f0;border:1px solid #fcd5a0;border-radius:6px;padding:0.4rem 0.65rem;margin-top:0.5rem;}
 </style>
 </head>
 <body>
@@ -184,7 +243,7 @@ main{max-width:760px;margin:0 auto;padding:1.5rem 1rem 4rem;}
     <div>
       <h1>MS 365 Communication Guide</h1>
     </div>
-    <button class="restart-btn" onclick="confirmRestart()">↺ Restart</button>
+    <div style="display:flex;align-items:center;gap:0.5rem;"><button class="settings-btn" onclick="openSettings()">⚙ Org Settings</button><button class="restart-btn" onclick="confirmRestart()">↺ Restart</button></div>
   </div>
 </header>
 
@@ -224,6 +283,20 @@ main{max-width:760px;margin:0 auto;padding:1.5rem 1rem 4rem;}
       </div>
     </div>
   </div>
+
+<div class="settings-overlay" id="settings-overlay">
+  <div class="settings-modal">
+    <div class="settings-modal-header">
+      <h3>⚙ Org Tool Settings</h3>
+      <button class="settings-close" onclick="closeSettings()">✕</button>
+    </div>
+    <div class="settings-modal-body" id="settings-body"></div>
+    <div class="settings-footer">
+      <button class="settings-reset" onclick="resetSettings()">Reset All</button>
+      <button class="settings-apply" onclick="applySettings()">Apply Settings</button>
+    </div>
+  </div>
+</div>
 </main>
 
 <div class="confirm-overlay" id="confirm-overlay" style="display:none">
@@ -316,6 +389,14 @@ const ICONS = {
     <path d="M24 11.5v5M24 31.5v5M11.5 24h5M31.5 24h5" stroke="white" stroke-width="2" opacity="0.5"/>
   </svg>`),
 
+
+  coauthorNative: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="10" fill="#217346"/>
+    <rect x="9" y="9" width="20" height="26" rx="2" fill="none" stroke="white" stroke-width="2.5"/>
+    <path d="M14 16h10M14 20h10M14 24h6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="34" cy="34" r="8" fill="#0078d4"/>
+    <path d="M30 34l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </svg>`),
   phone: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
     <rect width="48" height="48" rx="10" fill="#5a3e8a"/>
     <path d="M15 17a2 2 0 0 1 2-2h3l4 7-3 3c2 3 5 6 8 7l3-3 7 4v3a2 2 0 0 1-2 2C22 38 15 26 15 17z" fill="white"/>
@@ -337,7 +418,11 @@ const R = {
     ],
     wiifm: 'You get a faster answer without clogging anyone\'s inbox. No email chain to manage, no reply-all risk — just a direct line to the person you need, right now.',
     whyNot: 'Not email — no audit trail needed here. Not a Channel post — no project group context required for this exchange.',
-    rule: '💡 5 replies without resolution → move to a call. Teams DM is a hallway conversation, not a filing system.'
+        runnerUp: 'Teams Channel @mention',
+        runnerWhy: 'Only applicable if a relevant shared channel already exists and others in that channel would genuinely benefit from the exchange. If no shared channel context exists — or if the content is purely one-on-one — DM remains the right call.',
+        confidence: 'high',
+    confidenceLabel: 'Best fit for this situation',
+        rule: '💡 5 replies without resolution → move to a call. Teams DM is a hallway conversation, not a filing system.'
   },
   teamsCall: {
     tool: 'Teams Call / Meet Now', icon: ICONS.teamsCall,
@@ -349,8 +434,12 @@ const R = {
       'Would take more than 3 messages to resolve in chat'
     ],
     wiifm: 'You resolve in 5 minutes what would otherwise take a 20-message thread and two missed interpretations. A call now saves an hour of cleanup later.',
-    whyNot: 'Not chat — typing this out loses nuance and takes too long. Not email — this needs real-time resolution, not an async thread.',
-    rule: '💡 The 3-message rule: 3 deep without resolution → stop typing and call. Synchronous beats asynchronous for complexity.'
+        whyNot: 'Not email — no audit trail needed here. Not a Channel post unless a shared project group context already exists and the exchange has team-level value.',
+    runnerUp: 'Scheduled Teams Meeting via Outlook Calendar',
+    runnerWhy: 'If the discussion is urgent but can\'t happen right now, schedule a short Teams meeting. You get the same synchronous resolution with the added structure of a calendar hold and pre-shared agenda.',
+        confidence: 'high',
+    confidenceLabel: 'Best fit for this situation',
+        rule: '💡 The 3-message rule: 3 deep without resolution → stop typing and call. Synchronous beats asynchronous for complexity.'
   },
   phoneExternal: {
     tool: 'Phone / Email', icon: ICONS.phone,
@@ -363,7 +452,11 @@ const R = {
     ],
     wiifm: 'You eliminate the risk of a critical message going unseen because the recipient wasn\'t in your Teams tenant. Phone first means no surprises, no delays, no excuses.',
     whyNot: 'Not Teams — never assume external parties are in your tenant. Not just email if truly urgent — email is asynchronous.',
-    rule: '💡 Confirm first. Unconfirmed: phone, then follow up with email for the record.',
+        runnerUp: 'Teams Call + Email Confirmation (Confirmed Guest Only)',
+        runnerWhy: 'Only applicable when Teams guest access has been explicitly verified. If confirmed, a Teams call followed by an email summary combines real-time resolution with a formal written record. This is not a default — verify first, then decide.',
+        confidence: 'high',
+    confidenceLabel: 'Best fit for this situation',
+        rule: '💡 Confirm first. Unconfirmed: phone, then follow up with email for the record.',
     isEdge: true
   },
   outlookEmailFormal: {
@@ -376,8 +469,12 @@ const R = {
       'Reaches anyone — inside or outside your Teams environment'
     ],
     wiifm: 'You have a timestamped, searchable record of what was said and agreed. When a decision is questioned six months later, your email is the single source of truth.',
-    whyNot: 'Not Teams — external recipients may not have access. Not Viva — this is formal and boundary-crossing, not community-facing.',
-    rule: '💡 Share files via SharePoint link — never attach. One source of truth, no version chaos.'
+        whyNot: 'Not Teams unless guest access is verified — never assume external parties are in your tenant. Not email alone if truly urgent — email is asynchronous and may go unread for hours.',
+        runnerUp: 'Private Teams Channel (Internal Only)',
+        runnerWhy: 'Applies only when both parties are internal. A private Teams channel creates a searchable, persistent record inside the Teams ecosystem — a valid alternative to email for formal internal decisions. This runner-up does not apply if any recipient is external.',
+        confidence: 'high',
+    confidenceLabel: 'Best fit for this situation',
+        rule: '💡 Share files via SharePoint link — never attach. One source of truth, no version chaos.'
   },
   outlookEmailFile: {
     tool: 'SharePoint / OneDrive Link', icon: ICONS.sharepoint,
@@ -389,8 +486,12 @@ const R = {
       'Deliver via Outlook or Teams chat depending on your audience'
     ],
     wiifm: 'Everyone always has the right version. No more "which file did you send?" confusion, no inbox bloat, and no risk of someone editing a stale copy they downloaded three weeks ago.',
-    whyNot: 'Not an email attachment — attachments create version chaos and inbox bloat. Not Loop — file is done; Loop is for content still in progress.',
-    rule: '💡 Never email a file as an attachment. A SharePoint link keeps version control intact and saves everyone\'s inbox.',
+        whyNot: 'Not Teams if any recipient is external — never assume external parties have access to your tenant. Not Viva Engage — this is formal and boundary-crossing, not open community content.',
+        runnerUp: 'Microsoft Loop',
+        runnerWhy: 'If, after sharing, recipients come back with edits or annotations that make the file less finalized than expected, Loop is the right escalation path. Think of this as a re-assessment trigger — not a first choice. The file was finalized at decision time; Loop is the upgrade if that assumption proves wrong.',
+        confidence: 'high',
+    confidenceLabel: 'Best fit for this situation',
+        rule: '💡 Never email a file as an attachment. A SharePoint link keeps version control intact and saves everyone\'s inbox.',
     isEdge: true
   },
   loop: {
@@ -403,8 +504,12 @@ const R = {
       'Eliminates the "which version?" problem for active working docs'
     ],
     wiifm: 'Your working document lives in one place and updates for everyone simultaneously — no sending revised drafts, no merging conflicting edits, no version v7_FINAL_revised2. You spend less time managing files and more time doing the actual work.',
-    whyNot: 'Not an emailed Word doc with tracked changes — that\'s the exact habit Loop replaces. Not SharePoint alone — SharePoint stores finished work; Loop is for active co-creation.',
-    rule: '💡 Work in Loop. Store in SharePoint. Emailing a doc with tracked changes? That\'s your sign to switch.'
+        whyNot: 'Not an email attachment — attachments create version chaos and inbox bloat. Not Loop as a first choice — the file is done. If the file turns out to need ongoing co-editing, re-route to Loop.',
+    runnerUp: 'SharePoint Co-authoring (Native App)',
+    runnerWhy: 'If the content lives in a structured file format like PowerPoint or Excel, co-authoring in the native app via SharePoint delivers the same single-source-of-truth benefit with full application fidelity.',
+        confidence: 'ctx',
+    confidenceLabel: 'Depends on org Loop adoption',
+        rule: '💡 Work in Loop. Store in SharePoint. Emailing a doc with tracked changes? That\'s your sign to switch.'
   },
   outlookEmailSensitive: {
     tool: 'Outlook Email', icon: ICONS.outlook,
@@ -417,7 +522,11 @@ const R = {
     ],
     wiifm: 'You control exactly who sees what. Sensitive information reaches only the named recipients, with a clear audit trail — protecting both the people involved and the organization.',
     whyNot: 'Not a Teams Channel — membership isn\'t tightly controlled enough for sensitive content. Not Viva Engage — Viva is open to the whole org with no access control.',
-    rule: '💡 For eDiscovery or retention requirements, email provides a safer, more governable footprint than Teams or Viva posts.'
+    runnerUp: 'None',
+    runnerWhy: 'No strong runner-up. Sensitivity constraints require explicit access control — Teams channel membership is too fluid and Viva is fully open. Email remains the only appropriate channel for this scenario.',
+        confidence: 'high',
+    confidenceLabel: 'Best fit for this situation',
+        rule: '💡 For eDiscovery or retention requirements, email provides a safer, more governable footprint than Teams or Viva posts.'
   },
   outlookEmailSensitiveLargeAud: {
     tool: 'Targeted Outlook Email', icon: ICONS.outlook,
@@ -430,7 +539,11 @@ const R = {
     ],
     wiifm: 'You reach the right people with sensitive information without exposing it to the whole organization. A distribution list keeps you in control of who receives what — and your legal team will thank you.',
     whyNot: 'Not Viva Engage — Viva is public within the org and cannot be access-controlled. Not a Teams channel — too informal for sensitive org-wide comms.',
-    rule: '💡 Org restructuring, HR policy, financial updates to a department → targeted email. Never Viva.',
+    runnerUp: 'None',
+    runnerWhy: 'No strong runner-up. A large sensitive audience rules out Viva and open Teams channels. A private Teams channel with carefully managed membership is theoretically possible but carries higher governance risk.',
+        confidence: 'high',
+    confidenceLabel: 'Best fit for this situation',
+        rule: '💡 Org restructuring, HR policy, financial updates to a department → targeted email. Never Viva.',
     isEdge: true
   },
   outlookCalendar: {
@@ -444,7 +557,11 @@ const R = {
     ],
     wiifm: 'Your meeting has a guaranteed time slot, everyone has the agenda in advance, and there\'s one place for all the context. Fewer "what was this about again?" moments, better use of everyone\'s time.',
     whyNot: 'Not a Teams message — a message doesn\'t create a calendar hold. Not email alone — email without a calendar invite gets forgotten.',
-    rule: '💡 Never send a blank calendar invite. Always include an agenda. Consider a Loop page for collaborative meeting notes.'
+    runnerUp: 'Teams Meeting (scheduled from Teams)',
+    runnerWhy: 'For inner-loop team meetings where everyone already lives in Teams, scheduling directly from Teams keeps the meeting, chat history, and shared files in one place — no context-switching to Outlook needed.',
+        confidence: 'ctx',
+    confidenceLabel: 'Teams meeting is equally valid',
+        rule: '💡 Never send a blank calendar invite. Always include an agenda. Paste a Loop page link into the invite body so attendees can co-author notes before, during, and after — no separate document to track down.'
   },
   vivaEngage: {
     tool: 'Viva Engage', icon: ICONS.viva,
@@ -457,7 +574,11 @@ const R = {
     ],
     wiifm: 'Your idea, win, or question reaches people across the org who you\'d never have emailed — and they can respond, react, and build on it. Viva turns isolated pockets of knowledge into shared organizational intelligence.',
     whyNot: 'Not a Teams Channel — this audience goes beyond a single team. Not a broadcast email — creates reply-all risk and inbox noise for this audience.',
-    rule: '💡 Viva ≠ Teams Channel. Viva is open to the whole org — no invite needed. Use it to connect silos, not manage projects.'
+        runnerUp: 'Company-Wide Teams Channel (e.g. General / Announcements)',
+        runnerWhy: 'A company-wide Teams channel — one that the whole org has joined, like a General or Announcements channel — is structurally different from a project team channel. It can serve the same outer-loop purpose as Viva when Viva adoption is still early. This is not the same as posting in a project or department channel.',
+        confidence: 'ctx',
+    confidenceLabel: 'Depends on Viva adoption in your org',
+        rule: '💡 Viva ≠ Teams Channel. Viva is open to the whole org — no invite needed. Use it to connect silos, not manage projects.'
   },
   loopActionItems: {
     tool: 'Loop Task Component', icon: ICONS.loop,
@@ -468,9 +589,13 @@ const R = {
       'Loop task components sync across Teams and Outlook in real time',
       'Avoids burying action items in email threads where they get lost'
     ],
-    wiifm: 'Action items don\'t disappear into a meeting recap email no one re-opens. They live in a shared, always-current space where progress is visible — and accountability is built in from the start.',
-    whyNot: 'Not email — action items buried in a thread get missed. Not a Teams chat message — chat has no accountability or persistent tracking.',
-    rule: '💡 Post-meeting follow-ups don\'t belong in email. Embed a Loop page in the Teams channel or calendar invite to keep actions visible.',
+    wiifm: 'Lightweight action items from a meeting no longer disappear into a recap email no one re-opens. They live in a shared, always-current space where completion is visible to everyone — ideal for straightforward task lists. For larger workstreams with multiple owners and deadlines, Planner builds on this foundation with structured board views.',
+        whyNot: 'Not a project or department Teams Channel — those audiences are too narrow for org-wide content. Not a broadcast email chain — creates reply-all noise at scale.',
+    runnerUp: 'Microsoft Planner / Tasks in Teams',
+    runnerWhy: 'For larger action sets spanning multiple owners, sprints, or workstreams, Planner provides a structured board view with due dates and assignments that Loop tasks don\'t replicate. Planner integrates directly into Teams channels.',
+        confidence: 'ctx',
+    confidenceLabel: 'Planner is an equally strong option',
+        rule: '💡 Post-meeting follow-ups don\'t belong in email. Embed a Loop page in the Teams channel or calendar invite to keep actions visible.',
     isEdge: true
   },
   outlookEmailAction: {
@@ -484,7 +609,11 @@ const R = {
     ],
     wiifm: 'Your ask doesn\'t get buried in a scrolling chat window. Email creates a formal record of what was requested, by whom, and by when — giving you a clear thread to follow up on if needed.',
     whyNot: 'Not Teams chat — messages get buried and don\'t carry the same accountability signal. Not Viva — Viva is for awareness, not task assignment.',
-    rule: '💡 Lead with the ask and deadline in the first line. Buried action items are ignored action items.'
+    runnerUp: 'Loop Task Component',
+    runnerWhy: 'If the recipient is inner-loop and the action is trackable within a shared workspace, a Loop task is often more accountable than email — completion is visible to the whole team, not buried in a thread.',
+        confidence: 'high',
+    confidenceLabel: 'Best fit for this situation',
+        rule: '💡 Lead with the ask and deadline in the first line. Buried action items are ignored action items.'
   },
   teamsChannel: {
     tool: 'Teams Channel Post', icon: ICONS.teamsChannel,
@@ -497,7 +626,11 @@ const R = {
     ],
     wiifm: 'New team members can get up to speed by searching the channel rather than asking everyone to recap. The project\'s institutional memory is built automatically, not lost when someone leaves.',
     whyNot: 'Not a DM group — DMs are ephemeral and don\'t build a searchable team record. Not email — this is inner loop; email is for formal or external comms.',
-    rule: '💡 Channel = your inner loop\'s bulletin board. Anything the team needs to find later goes here. DMs for conversations that don\'t outlive the moment.'
+    runnerUp: 'Loop Page Embedded in Channel Post',
+    runnerWhy: 'Loop is additive here, not a replacement. For content-heavy updates, working documents, or collaborative briefs, embed a Loop page in the channel post so the content stays live and editable without cluttering the thread. The channel post is still the anchor; Loop provides the living document layer on top of it.',
+        confidence: 'high',
+    confidenceLabel: 'Best fit for this situation',
+        rule: '💡 Channel = your inner loop\'s bulletin board. Anything the team needs to find later goes here. DMs for conversations that don\'t outlive the moment.'
   },
   teamsDMFinal: {
     tool: 'Teams Chat (DM)', icon: ICONS.teamsDM,
@@ -510,7 +643,11 @@ const R = {
     ],
     wiifm: 'You keep the conversation where it belongs — fast, direct, and out of everyone else\'s inbox. No email thread, no noise for bystanders, no formality overhead for a simple exchange.',
     whyNot: 'Not email — too formal for this; no record or external delivery needed. Not a Channel — no project group needs to see this exchange.',
-    rule: '💡 Treat DM as ephemeral. Needs a record or action → use email. Could embarrass you if forwarded → pick up the phone.'
+        runnerUp: 'Teams Channel @mention',
+        runnerWhy: 'Only if a relevant channel exists and the content has genuine ambient value to the broader team. The runner-up applies when the conversation could benefit others — not as a default. If the exchange is truly one-on-one, DM is correct.',
+        confidence: 'high',
+    confidenceLabel: 'Best fit for this situation',
+        rule: '💡 Treat DM as ephemeral. Needs a record or action → use email. Could embarrass you if forwarded → pick up the phone.'
   },
   externalTeams: {
     tool: 'Shared Teams Channel (Guest)', icon: ICONS.teamsChannel,
@@ -522,9 +659,31 @@ const R = {
       'Avoids email thread sprawl for sustained working relationships'
     ],
     wiifm: 'You work with your external partner in the same shared space your internal team uses — fewer email chains, one place for files and context, and a collaboration experience that feels seamless rather than siloed.',
-    whyNot: 'Not standard Outlook alone — email thread sprawl becomes unmanageable for ongoing collaboration. Only valid when guest access is verified and confirmed.',
-    rule: '💡 Verify guest access before assuming. If unconfirmed → Outlook. A shared channel only works when both sides are set up.',
+        whyNot: 'Not email — too formal for this; no record or external delivery needed. Not a Channel by default — only consider a channel @mention if others in the group would genuinely benefit from seeing the exchange.',
+    runnerUp: 'SharePoint External Sharing + Outlook',
+    runnerWhy: 'When Teams guest access is not provisioned or cannot be confirmed, SharePoint external sharing covers file collaboration and version control without requiring a Teams license. Pair it with Outlook for communication and you have a complete — if less seamless — collaboration setup.',
+        confidence: 'ctx',
+    confidenceLabel: 'Only valid if guest access confirmed',
+        rule: '💡 Verify guest access before assuming. If unconfirmed → Outlook. A shared channel only works when both sides are set up.',
     isEdge: true
+  },
+  coauthorNative: {
+    tool: 'Co-author in Native App via SharePoint', icon: ICONS.coauthorNative,
+    color: '#217346', light: '#d6eedd', checkBg: '#217346',
+    tagline: 'Structured file · co-edit in the right app · one source of truth',
+    reasons: [
+      'PowerPoint, Excel, or structured Word documents need their native app for full fidelity',
+      'SharePoint / OneDrive provides the shared version-controlled location',
+      'Co-authoring in the native app preserves formatting, formulas, and embedded content'
+    ],
+    wiifm: 'You get real-time collaboration on the actual file — no emailing versions back and forth, no "I edited slide 12 but you edited slide 12 too" conflicts. The file lives in SharePoint; everyone opens the same copy.',
+    whyNot: 'Not Loop for structured files — Loop cannot render PowerPoint slides, complex Excel models, or formally formatted Word documents requiring precise layout. Loop is the right call if the content is prose-based and formatting is minimal. Not email attachments — never send a copy; always share the SharePoint link.',
+    runnerUp: 'Microsoft Loop',
+    runnerWhy: "If the file is more of a working brief or spec that happens to be in Word, and heavy formatting isn't required, Loop's live components may serve you better. Loop shines for unstructured prose; native co-authoring wins for structured files.",
+    confidence: 'high',
+    confidenceLabel: 'Best fit for this situation',
+        rule: '💡 Open from SharePoint or OneDrive directly — never download, edit, and re-upload. That breaks co-authoring and reintroduces version chaos.',
+    isEdge: false
   },
   replyAll: {
     tool: 'Teams Channel or DM', icon: ICONS.teams,
@@ -537,7 +696,11 @@ const R = {
     ],
     wiifm: 'You spare your colleagues an inbox notification they didn\'t need, and move the conversation to a space designed for it. One short redirect message is all it takes to permanently improve how this discussion runs.',
     whyNot: 'Not reply-all to the email chain — you\'re creating inbox noise for people who don\'t need it. Break the chain here.',
-    rule: '💡 Reply briefly to the email: "Moving this to Teams for easier discussion" — then open the right channel or DM.',
+    runnerUp: 'Direct Reply to One Recipient',
+    runnerWhy: 'If migrating the thread to Teams feels like too big a lift mid-conversation, a simple direct reply to just the relevant person — rather than reply-all — is a lower-friction first step toward better inbox hygiene.',
+        confidence: 'high',
+    confidenceLabel: 'Best fit for this situation',
+        rule: '💡 Reply briefly to the email: "Moving this to Teams for easier discussion" — then open the right channel or DM.',
     isEdge: true
   }
 };
@@ -547,26 +710,27 @@ const R = {
 // ─────────────────────────────────────────────
 const NODES = {
   // GATE 1
-  q1:  { step:1,  total:11, gate:'Gate 1 — File or Message?',   q:'Is this communication primarily about a file or document?',                                hint:'The file is the main payload — a report, deck, draft, or any attachment you\'d normally email.',                                                    type:'yn',  yes:'q1b',                             no:'q2' },
-  q1b: { step:2,  total:11, gate:'Gate 1 — File or Message?',   q:'Is the file finalized — or still actively evolving?',                                       hint:'Finalized = complete, no more co-editing. Evolving = multiple people still contributing.',                                                          type:'sub', options:[{label:'Finalized — share for reference',sub:'No further input needed',icon:'✅',next:'r:outlookEmailFile'},{label:'Still evolving — needs co-editing',sub:'Multiple contributors still working on it',icon:'✏️',next:'r:loop'}] },
+  q1:  { step:1,  total:12, gate:'Gate 1 — File or Message?',   q:'Is this communication primarily about a file or document?',                                hint:'The file is the main payload — a report, deck, draft, or any attachment you\'d normally email. e.g. Your manager asked you to send over the Q3 results deck.',                                                    type:'yn',  yes:'q1b',                             no:'q2' },
+  q1b: { step:2,  total:12, gate:'Gate 1 — File or Message?',   q:'Is the file finalized — or still actively evolving?',                                       hint:'Finalized = complete, no more co-editing. Evolving = multiple people still contributing. e.g. The deck is approved and ready — vs. three people are still editing the proposal.',                                                          type:'sub', options:[{label:'Finalized — share for reference',sub:'No further input needed',icon:'✅',next:'r:outlookEmailFile'},{label:'Still evolving — needs co-editing',sub:'Multiple contributors still working on it',icon:'✏️',next:'q1c'}] },
+  q1c: { step:3,  total:12, gate:'Gate 1 — File or Message?',   q:'What type of content is it?',                                                              hint:'Loop excels at unstructured prose — notes, specs, briefs, wikis. For PowerPoint, Excel, or formatted Word documents, co-authoring in the native app via SharePoint is the right path. e.g. A project brief in Word → Loop. A financial model in Excel or a pitch deck in PowerPoint → native co-authoring via SharePoint.',                                                  type:'sub', options:[{label:'Unstructured content',sub:'Notes, specs, briefs, wikis, meeting docs',icon:'📝',next:'r:loop'},{label:'Structured file',sub:'PowerPoint, Excel, Word with formatting, or other native app',icon:'📊',next:'r:coauthorNative'}] },
   // GATE 2
-  q2:  { step:3,  total:11, gate:'Gate 2 — Outlook or Teams?',  q:'Is the recipient external to your organization?',                                            hint:'External = clients, vendors, partners, or anyone outside your company\'s Microsoft tenant.',                                                          type:'yn',  yes:'q2b',                             no:'q3' },
-  q2b: { step:4,  total:11, gate:'Gate 2 — Outlook or Teams?',  q:'Is this a recurring external collaborator already confirmed in your Teams environment?',     hint:'Long-running vendor or partner projects may warrant a shared Teams channel — but only if access is confirmed.',                                      type:'yn',  yes:'r:externalTeams',                 no:'r:outlookEmailFormal', isEdge:true },
-  q3:  { step:4,  total:11, gate:'Gate 2 — Outlook or Teams?',  q:'Does it require a formal record, or contain sensitive/regulated content?',                   hint:'Formal record = decision, agreement, audit trail. Sensitive = personnel, legal, financial, compliance.',                                              type:'yn',  yes:'q3b',                             no:'q4' },
-  q3b: { step:5,  total:11, gate:'Gate 2 — Outlook or Teams?',  q:'Is this going to a large internal audience — department-wide or broader?',                   hint:'Large audience + sensitive content is never a Viva Engage situation. Viva is open to the whole org with no access control.',                          type:'yn',  yes:'r:outlookEmailSensitiveLargeAud', no:'r:outlookEmailSensitive', isEdge:true },
-  q4:  { step:5,  total:11, gate:'Gate 2 — Outlook or Teams?',  q:'Does it require a scheduled meeting — people need to block time?',                           hint:'Any communication that requires a shared calendar commitment from one or more people.',                                                                type:'yn',  yes:'r:outlookCalendar',               no:'q5' },
+  q2:  { step:3,  total:12, gate:'Gate 2 — Outlook or Teams?',  q:'Is the recipient external to your organization?',                                            hint:'External = clients, vendors, partners, or anyone outside your company\'s Microsoft tenant. e.g. Sending a proposal to a client, or following up with a supplier on a delivery.',                                                          type:'yn',  yes:'q2b',                             no:'q3' },
+  q2b: { step:4,  total:12, gate:'Gate 2 — Outlook or Teams?',  q:'Is this a recurring external collaborator already confirmed in your Teams environment?',     hint:'Long-running vendor or partner projects may warrant a shared Teams channel — but only if access is confirmed. e.g. A 6-month agency retainer where the agency team is already active in your Teams tenant.',                                      type:'yn',  yes:'r:externalTeams',                 no:'r:outlookEmailFormal', isEdge:true },
+  q3:  { step:4,  total:12, gate:'Gate 2 — Outlook or Teams?',  q:'Does it require a formal record, or contain sensitive/regulated content?',                   hint:'Formal record = decision, agreement, audit trail. Sensitive = personnel, legal, financial, compliance. e.g. Confirming a contract decision — or communicating a salary change to HR.',                                              type:'yn',  yes:'q3b',                             no:'q4' },
+  q3b: { step:5,  total:12, gate:'Gate 2 — Outlook or Teams?',  q:'Is this going to a large internal audience — department-wide or broader?',                   hint:'Large audience + sensitive content is never a Viva Engage situation. Viva is open to the whole org with no access control. e.g. Announcing a department restructure or communicating a policy change to all staff.',                          type:'yn',  yes:'r:outlookEmailSensitiveLargeAud', no:'r:outlookEmailSensitive', isEdge:true },
+  q4:  { step:5,  total:12, gate:'Gate 2 — Outlook or Teams?',  q:'Does it require a scheduled meeting — people need to block time?',                           hint:'Any communication that requires a shared calendar commitment from one or more people. e.g. Setting up a weekly team sync, or booking a 1:1 with your manager.',                                                                type:'yn',  yes:'r:outlookCalendar',               no:'q5' },
   // GATE 3
-  q5:  { step:6,  total:11, gate:'Gate 3 — Which Teams tool?',  q:'Is the audience beyond your direct team — cross-functional or org-wide?',                    hint:'Outer loop = people you don\'t work with daily. Inner loop = your direct project team or working group.',                                             type:'yn',  yes:'q5b',                             no:'q6' },
-  q5b: { step:7,  total:11, gate:'Gate 3 — Which Teams tool?',  q:'Is the content non-sensitive and appropriate for full org visibility?',                       hint:'Viva Engage is open to the entire org — no invitation, no access control.',                                                                           type:'yn',  yes:'r:vivaEngage',                   no:'r:outlookEmailSensitiveLargeAud' },
-  q6:  { step:7,  total:11, gate:'Gate 3 — Which Teams tool?',  q:'Is it urgent — needs a response within the hour?',                                           hint:'Would a delay on this message block work from moving forward?',                                                                                        type:'yn',  yes:'q6b',                             no:'q7' },
-  q6b: { step:8,  total:11, gate:'Gate 3 — Which Teams tool?',  q:'Quick question or needs real discussion?',                                                   hint:'Would this take more than 3 back-and-forth messages to resolve in chat?',                                                                              type:'sub', options:[{label:'Quick question',sub:'A direct answer is all I need',icon:'⚡',next:'r:teamsDM'},{label:'Needs real discussion',sub:'Complex or requires back-and-forth',icon:'🗣',next:'r:teamsCall'}] },
-  q7:  { step:8,  total:11, gate:'Gate 3 — Which Teams tool?',  q:'Is this a post-meeting follow-up or action item assignment?',                                 hint:'Meeting notes and action items get buried in email or chat — they need a persistent, live home.',                                                      type:'yn',  yes:'r:loopActionItems',               no:'q8', isEdge:true },
-  q8:  { step:9,  total:11, gate:'Gate 3 — Which Teams tool?',  q:'Is this ongoing collaboration on a living document or shared workspace?',                     hint:'Content multiple people co-author, annotate, or reference continuously — not a one-time share.',                                                       type:'yn',  yes:'r:loop',                          no:'q9' },
-  q9:  { step:10, total:11, gate:'Gate 3 — Which Teams tool?',  q:'Does the recipient need to take a specific action as a result?',                              hint:'Action required = accountability matters. FYI only = awareness is the goal.',                                                                          type:'yn',  yes:'q9b',                             no:'q10' },
-  q9b: { step:11, total:11, gate:'Gate 3 — Which Teams tool?',  q:'Is the action needed from your direct inner-loop team?',                                      hint:'Inner loop = people you work with daily. Broader = cross-team accountability.',                                                                         type:'yn',  yes:'r:loopActionItems',               no:'r:outlookEmailAction' },
+  q5:  { step:6,  total:12, gate:'Gate 3 — Which Teams tool?',  q:'Is the audience beyond your direct team — cross-functional or org-wide?',                    hint:'Outer loop = people you don\'t work with daily. Inner loop = your direct project team or working group. e.g. Sharing a win with the whole sales org — vs. updating your immediate project team.',                                             type:'yn',  yes:'q5b',                             no:'q6' },
+  q5b: { step:7,  total:12, gate:'Gate 3 — Which Teams tool?',  q:'Is the content non-sensitive and appropriate for full org visibility?',                       hint:'Viva Engage is open to the entire org — no invitation, no access control. e.g. A company-wide product launch celebration is fine. A departmental restructure announcement is not.',                                                                           type:'yn',  yes:'r:vivaEngage',                   no:'r:outlookEmailSensitiveLargeAud' },
+  q6:  { step:7,  total:12, gate:'Gate 3 — Which Teams tool?',  q:'Is it urgent — needs a response within the hour?',                                           hint:'Would a delay on this message block work from moving forward? e.g. You need a quick approval before a 2pm deadline, or a colleague is blocked waiting on your answer.',                                                                                        type:'yn',  yes:'q6b',                             no:'q7' },
+  q6b: { step:8,  total:12, gate:'Gate 3 — Which Teams tool?',  q:'Quick question or needs real discussion?',                                                   hint:'Would this take more than 3 back-and-forth messages to resolve in chat? e.g. A quick "can you send me that file?" → quick question. A disagreement on project direction → real discussion.',                                                                              type:'sub', options:[{label:'Quick question',sub:'A direct answer is all I need',icon:'⚡',next:'r:teamsDM'},{label:'Needs real discussion',sub:'Complex or requires back-and-forth',icon:'🗣',next:'r:teamsCall'}] },
+  q7:  { step:8,  total:12, gate:'Gate 3 — Which Teams tool?',  q:'Is this a post-meeting follow-up or action item assignment?',                                 hint:'Meeting notes and action items get buried in email or chat — they need a persistent, live home. e.g. After a project kickoff, you need to track who owns what and by when — not lose it in a recap email.',                                                      type:'yn',  yes:'r:loopActionItems',               no:'q8', isEdge:true },
+  q8:  { step:9,  total:12, gate:'Gate 3 — Which Teams tool?',  q:'Is this ongoing collaboration on a living document or shared workspace?',                     hint:'Content multiple people co-author, annotate, or reference continuously — not a one-time share. e.g. A living project spec that three team members are actively updating throughout the week.',                                                       type:'yn',  yes:'r:loop',                          no:'q9' },
+  q9:  { step:10, total:12, gate:'Gate 3 — Which Teams tool?',  q:'Does the recipient need to take a specific action as a result?',                              hint:'Action required = accountability matters. FYI only = awareness is the goal. e.g. "Please review and sign off by Friday" → action required. "Here\'s a summary of what we discussed" → FYI.',                                                                          type:'yn',  yes:'q9b',                             no:'q10' },
+  q9b: { step:11, total:12, gate:'Gate 3 — Which Teams tool?',  q:'Is the action needed from your direct inner-loop team?',                                      hint:'Inner loop = people you work with daily. Broader = cross-team accountability. e.g. Your direct project teammates → inner loop. A colleague in a different department who owes you a deliverable → broader.',                                                                         type:'yn',  yes:'r:loopActionItems',               no:'r:outlookEmailAction' },
   // GATE 4
-  q10: { step:11, total:11, gate:'Gate 4 — DM or Channel?',     q:'Is this for a defined project team — context should be searchable and threaded?',             hint:'Channel = persistent, searchable, survives personnel changes. DM = conversational, ephemeral.',                                                        type:'yn',  yes:'r:teamsChannel',                 no:'q11' },
-  q11: { step:11, total:11, gate:'Gate 4 — DM or Channel?',     q:'Are you responding to an email thread where only one person needs your reply?',               hint:'The reply-all trap — internal back-and-forth buried in an email chain that should move to Teams.',                                                     type:'yn',  yes:'r:replyAll',                     no:'r:teamsDMFinal', isEdge:true },
+  q10: { step:11, total:12, gate:'Gate 4 — DM or Channel?',     q:'Is this for a defined project team — context should be searchable and threaded?',             hint:'Channel = persistent, searchable, survives personnel changes. DM = conversational, ephemeral. e.g. A project update everyone on the team should see → Channel. A quick question to one colleague → DM.',                                                        type:'yn',  yes:'r:teamsChannel',                 no:'q11' },
+  q11: { step:11, total:12, gate:'Gate 4 — DM or Channel?',     q:'Are you responding to an email thread where only one person needs your reply?',               hint:'The reply-all trap — internal back-and-forth buried in an email chain that should move to Teams. e.g. A 12-person CC list where only you and one other person are actually exchanging information.',                                                     type:'yn',  yes:'r:replyAll',                     no:'r:teamsDMFinal', isEdge:true },
 };
 
 // ─────────────────────────────────────────────
@@ -581,6 +745,7 @@ const LEGEND_ITEMS = [
   { icon: ICONS.viva,           label: 'Viva Engage',           bg: '#c55a11' },
   { icon: ICONS.loop,           label: 'Microsoft Loop',        bg: '#008272' },
   { icon: ICONS.sharepoint,     label: 'SharePoint / OneDrive', bg: '#217346' },
+  { icon: ICONS.coauthorNative, label: 'Co-author via SharePoint', bg: '#217346' },
   { icon: ICONS.phone,          label: 'Phone / Direct',        bg: '#5a3e8a' },
 ];
 
@@ -630,14 +795,15 @@ function render() {
     area.innerHTML = `<div class="q-card">${header}<div class="yn-btns">
       <button class="yn-btn yes" onclick="choose('yes')">✓ Yes</button>
       <button class="yn-btn no" onclick="choose('no')">✗ No</button>
-    </div></div>`;
+    </div><div class="kbd-hint">Keyboard: <span class="kbd">Y</span> Yes &nbsp; <span class="kbd">N</span> No</div></div>`;
   } else {
     const opts = node.options.map((o, i) =>
       `<button class="sub-btn" onclick="chooseSub(${i})">
         <span class="sub-icon">${o.icon}</span>
         <span class="sub-label">${o.label}<small>${o.sub}</small></span>
       </button>`).join('');
-    area.innerHTML = `<div class="q-card">${header}<div class="sub-btns">${opts}</div></div>`;
+    const kbdLabels = node.options.map((o,i) => `<span class="kbd">${i+1}</span> ${o.label.split(' ')[0]}`).join(' &nbsp; ');
+    area.innerHTML = `<div class="q-card">${header}<div class="sub-btns">${opts}</div><div class="kbd-hint">Keyboard: ${kbdLabels}</div></div>`;
   }
 }
 
@@ -648,9 +814,17 @@ function renderIntro() {
     <div class="intro-card">
       <div class="intro-header">
         <h2>Which MS 365 Tool Should I Use?</h2>
-        <p>Answer up to 11 questions across 4 decision gates</p>
+        <p>Answer up to 12 questions across 4 decision gates — or jump straight to a scenario</p>
       </div>
       <div class="intro-body">
+        <div class="scenario-toggle">
+          <button class="scenario-toggle-btn" onclick="toggleScenarioMode(this)">⚡ Jump to a scenario instead</button>
+        </div>
+        <div id="scenario-panel" style="display:none">
+          <div class="scenario-grid" id="scenario-grid"></div>
+          <div class="scenario-divider">— or answer the full decision tree —</div>
+        </div>
+        <div id="gate-overview">
         <div class="intro-gates">
           <div class="intro-gate">
             <div class="intro-gate-num" style="background:#005a9e">1</div>
@@ -681,6 +855,7 @@ function renderIntro() {
             </div>
           </div>
         </div>
+        </div>
         <button class="btn-start" onclick="startTree()">▶ Find the right tool</button>
       </div>
     </div>`;
@@ -693,6 +868,11 @@ function renderResult(key) {
   const reasons = r.reasons.map(x =>
     `<li><span class="check" style="background:${r.checkBg}">✓</span><span>${x}</span></li>`).join('');
   const edgeBadge = r.isEdge ? `<div class="edge-badge" style="margin-bottom:0.75rem">⚠ Edge Case Result</div>` : '';
+  const unlicensedNote = getUnlicensedNote(key);
+  const unlicensedBadge = unlicensedNote ? `<div class="unlicensed-note" style="display:block;margin-bottom:0.75rem;">⚠ ${unlicensedNote}</div>` : '';
+  const confidenceBadge = r.confidence === 'high'
+    ? `<div class="confidence-badge confidence-high">✓ ${r.confidenceLabel}</div>`
+    : `<div class="confidence-badge confidence-ctx">◐ ${r.confidenceLabel}</div>`;
   const whyNot = r.whyNot ? `
     <div class="why-not-section">
       <div class="why-not-label">⚠ Common mistake to avoid</div>
@@ -713,13 +893,28 @@ function renderResult(key) {
           <div class="gate-step done"></div><div class="gate-step done"></div>
         </div>
         ${edgeBadge}
+        ${confidenceBadge}
         <div class="result-section-label">Why this tool</div>
         <ul class="result-reasons">${reasons}</ul>
-        ${whyNot}
         <div class="wiifm-section">
           <div class="wiifm-label">✦ What's In It For Me?</div>
           <div class="wiifm-text">${r.wiifm}</div>
         </div>
+        ${r.runnerUp && r.runnerUp !== 'None' ? `
+        <div class="runner-section">
+          <div class="runner-label">🔀 Runner-Up Alternative</div>
+          <div class="runner-box">
+            <div class="runner-tool">${r.runnerUp}</div>
+            <div class="runner-why">${r.runnerWhy}</div>
+          </div>
+        </div>` : r.runnerWhy ? `
+        <div class="runner-section">
+          <div class="runner-label">🔀 Why No Alternative?</div>
+          <div class="runner-box">
+            <div class="runner-why">${r.runnerWhy}</div>
+          </div>
+        </div>` : ''}
+        ${whyNot}
         <div class="pro-tip" style="background:${r.light};color:${r.color}">
           <div class="pro-tip-label">💡 Pro Tip</div>
           <div class="pro-tip-text">${r.rule.replace('💡 ', '')}</div>
@@ -771,14 +966,294 @@ function updateProgress(step, total, done) {
 }
 
 // ─────────────────────────────────────────────
+//  SCENARIOS
+// ─────────────────────────────────────────────
+const SCENARIOS = [
+  {
+    icon: '📅',
+    label: 'Schedule a meeting',
+    sub: 'Set up time with someone or a group',
+    trail: [
+      { type:'no',  question:'Is this communication primarily about a file or document?', answer:'No',  gate:'Gate 1 — File or Message?' },
+      { type:'no',  question:'Is the recipient external to your organization?',           answer:'No',  gate:'Gate 2 — Outlook or Teams?' },
+      { type:'no',  question:'Does it require a formal record, or contain sensitive/regulated content?', answer:'No', gate:'Gate 2 — Outlook or Teams?' },
+      { type:'yes', question:'Does it require a scheduled meeting — people need to block time?',         answer:'Yes', gate:'Gate 2 — Outlook or Teams?' }
+    ],
+    result: 'r:outlookCalendar'
+  },
+  {
+    icon: '📤',
+    label: 'Share a finished report or deck',
+    sub: 'File is complete — send it to someone',
+    trail: [
+      { type:'yes', question:'Is this communication primarily about a file or document?', answer:'Yes', gate:'Gate 1 — File or Message?' },
+      { type:'sub', question:'Is the file finalized — or still actively evolving?',       answer:'Finalized — share for reference', gate:'Gate 1 — File or Message?' }
+    ],
+    result: 'r:outlookEmailFile'
+  },
+  {
+    icon: '🤝',
+    label: 'Co-edit a PowerPoint or Excel file',
+    sub: 'Multiple people need to work on a structured file',
+    trail: [
+      { type:'yes', question:'Is this communication primarily about a file or document?', answer:'Yes', gate:'Gate 1 — File or Message?' },
+      { type:'sub', question:'Is the file finalized — or still actively evolving?',       answer:'Still evolving — needs co-editing', gate:'Gate 1 — File or Message?' },
+      { type:'sub', question:'What type of content is it?',                               answer:'Structured file', gate:'Gate 1 — File or Message?' }
+    ],
+    result: 'r:coauthorNative'
+  },
+  {
+    icon: '📝',
+    label: 'Collaborate on meeting notes or a brief',
+    sub: 'Unstructured doc that will keep evolving',
+    trail: [
+      { type:'yes', question:'Is this communication primarily about a file or document?', answer:'Yes', gate:'Gate 1 — File or Message?' },
+      { type:'sub', question:'Is the file finalized — or still actively evolving?',       answer:'Still evolving — needs co-editing', gate:'Gate 1 — File or Message?' },
+      { type:'sub', question:'What type of content is it?',                               answer:'Unstructured content', gate:'Gate 1 — File or Message?' }
+    ],
+    result: 'r:loop'
+  },
+  {
+    icon: '⚡',
+    label: 'Quick question for a teammate',
+    sub: 'Need a fast answer from someone internal',
+    trail: [
+      { type:'no',  question:'Is this communication primarily about a file or document?', answer:'No',  gate:'Gate 1 — File or Message?' },
+      { type:'no',  question:'Is the recipient external to your organization?',           answer:'No',  gate:'Gate 2 — Outlook or Teams?' },
+      { type:'no',  question:'Does it require a formal record, or contain sensitive/regulated content?', answer:'No', gate:'Gate 2 — Outlook or Teams?' },
+      { type:'no',  question:'Does it require a scheduled meeting — people need to block time?',         answer:'No', gate:'Gate 2 — Outlook or Teams?' },
+      { type:'no',  question:'Is the audience beyond your direct team — cross-functional or org-wide?',  answer:'No', gate:'Gate 3 — Which Teams tool?' },
+      { type:'yes', question:'Is it urgent — needs a response within the hour?',                         answer:'Yes', gate:'Gate 3 — Which Teams tool?' },
+      { type:'sub', question:'Quick question or needs real discussion?',                                 answer:'Quick question', gate:'Gate 3 — Which Teams tool?' }
+    ],
+    result: 'r:teamsDM'
+  },
+  {
+    icon: '📣',
+    label: 'Announce something to the whole org',
+    sub: 'Non-sensitive update for a wide internal audience',
+    trail: [
+      { type:'no',  question:'Is this communication primarily about a file or document?', answer:'No',  gate:'Gate 1 — File or Message?' },
+      { type:'no',  question:'Is the recipient external to your organization?',           answer:'No',  gate:'Gate 2 — Outlook or Teams?' },
+      { type:'no',  question:'Does it require a formal record, or contain sensitive/regulated content?', answer:'No', gate:'Gate 2 — Outlook or Teams?' },
+      { type:'no',  question:'Does it require a scheduled meeting — people need to block time?',         answer:'No', gate:'Gate 2 — Outlook or Teams?' },
+      { type:'yes', question:'Is the audience beyond your direct team — cross-functional or org-wide?',  answer:'Yes', gate:'Gate 3 — Which Teams tool?' },
+      { type:'yes', question:'Is the content non-sensitive and appropriate for full org visibility?',    answer:'Yes', gate:'Gate 3 — Which Teams tool?' }
+    ],
+    result: 'r:vivaEngage'
+  },
+  {
+    icon: '📧',
+    label: 'Email an external contact',
+    sub: 'Client, vendor, or partner outside your org',
+    trail: [
+      { type:'no',  question:'Is this communication primarily about a file or document?', answer:'No',  gate:'Gate 1 — File or Message?' },
+      { type:'yes', question:'Is the recipient external to your organization?',           answer:'Yes', gate:'Gate 2 — Outlook or Teams?' },
+      { type:'no',  question:'Is this a recurring external collaborator already confirmed in your Teams environment?', answer:'No', gate:'Gate 2 — Outlook or Teams?' }
+    ],
+    result: 'r:outlookEmailFormal'
+  },
+  {
+    icon: '✅',
+    label: 'Assign action items after a meeting',
+    sub: 'Track who owns what after a call',
+    trail: [
+      { type:'no',  question:'Is this communication primarily about a file or document?', answer:'No',  gate:'Gate 1 — File or Message?' },
+      { type:'no',  question:'Is the recipient external to your organization?',           answer:'No',  gate:'Gate 2 — Outlook or Teams?' },
+      { type:'no',  question:'Does it require a formal record, or contain sensitive/regulated content?', answer:'No', gate:'Gate 2 — Outlook or Teams?' },
+      { type:'no',  question:'Does it require a scheduled meeting — people need to block time?',         answer:'No', gate:'Gate 2 — Outlook or Teams?' },
+      { type:'no',  question:'Is the audience beyond your direct team — cross-functional or org-wide?',  answer:'No', gate:'Gate 3 — Which Teams tool?' },
+      { type:'no',  question:'Is it urgent — needs a response within the hour?',                         answer:'No', gate:'Gate 3 — Which Teams tool?' },
+      { type:'yes', question:'Is this a post-meeting follow-up or action item assignment?',              answer:'Yes', gate:'Gate 3 — Which Teams tool?' }
+    ],
+    result: 'r:loopActionItems'
+  },
+  {
+    icon: '🔒',
+    label: 'Share something sensitive or confidential',
+    sub: 'HR, legal, financial, or regulated content',
+    trail: [
+      { type:'no',  question:'Is this communication primarily about a file or document?', answer:'No',  gate:'Gate 1 — File or Message?' },
+      { type:'no',  question:'Is the recipient external to your organization?',           answer:'No',  gate:'Gate 2 — Outlook or Teams?' },
+      { type:'yes', question:'Does it require a formal record, or contain sensitive/regulated content?', answer:'Yes', gate:'Gate 2 — Outlook or Teams?' },
+      { type:'no',  question:'Is this going to a large internal audience — department-wide or broader?', answer:'No', gate:'Gate 2 — Outlook or Teams?' }
+    ],
+    result: 'r:outlookEmailSensitive'
+  },
+  {
+    icon: '💬',
+    label: 'Post an update for my project team',
+    sub: 'Threaded discussion for a defined working group',
+    trail: [
+      { type:'no',  question:'Is this communication primarily about a file or document?', answer:'No',  gate:'Gate 1 — File or Message?' },
+      { type:'no',  question:'Is the recipient external to your organization?',           answer:'No',  gate:'Gate 2 — Outlook or Teams?' },
+      { type:'no',  question:'Does it require a formal record, or contain sensitive/regulated content?', answer:'No', gate:'Gate 2 — Outlook or Teams?' },
+      { type:'no',  question:'Does it require a scheduled meeting — people need to block time?',         answer:'No', gate:'Gate 2 — Outlook or Teams?' },
+      { type:'no',  question:'Is the audience beyond your direct team — cross-functional or org-wide?',  answer:'No', gate:'Gate 3 — Which Teams tool?' },
+      { type:'no',  question:'Is it urgent — needs a response within the hour?',                         answer:'No', gate:'Gate 3 — Which Teams tool?' },
+      { type:'no',  question:'Is this a post-meeting follow-up or action item assignment?',              answer:'No', gate:'Gate 3 — Which Teams tool?' },
+      { type:'no',  question:'Is this ongoing collaboration on a living document or shared workspace?',  answer:'No', gate:'Gate 3 — Which Teams tool?' },
+      { type:'no',  question:'Does the recipient need to take a specific action as a result?',           answer:'No', gate:'Gate 3 — Which Teams tool?' },
+      { type:'yes', question:'Is this for a defined project team — context should be searchable and threaded?', answer:'Yes', gate:'Gate 4 — DM or Channel?' }
+    ],
+    result: 'r:teamsChannel'
+  },
+  {
+    icon: '↩️',
+    label: 'Stop a reply-all email chain',
+    sub: 'Internal thread that should move to Teams',
+    trail: [
+      { type:'no',  question:'Is this communication primarily about a file or document?', answer:'No',  gate:'Gate 1 — File or Message?' },
+      { type:'no',  question:'Is the recipient external to your organization?',           answer:'No',  gate:'Gate 2 — Outlook or Teams?' },
+      { type:'no',  question:'Does it require a formal record, or contain sensitive/regulated content?', answer:'No', gate:'Gate 2 — Outlook or Teams?' },
+      { type:'no',  question:'Does it require a scheduled meeting — people need to block time?',         answer:'No', gate:'Gate 2 — Outlook or Teams?' },
+      { type:'no',  question:'Is the audience beyond your direct team — cross-functional or org-wide?',  answer:'No', gate:'Gate 3 — Which Teams tool?' },
+      { type:'no',  question:'Is it urgent — needs a response within the hour?',                         answer:'No', gate:'Gate 3 — Which Teams tool?' },
+      { type:'no',  question:'Is this a post-meeting follow-up or action item assignment?',              answer:'No', gate:'Gate 3 — Which Teams tool?' },
+      { type:'no',  question:'Is this ongoing collaboration on a living document or shared workspace?',  answer:'No', gate:'Gate 3 — Which Teams tool?' },
+      { type:'no',  question:'Does the recipient need to take a specific action as a result?',           answer:'No', gate:'Gate 3 — Which Teams tool?' },
+      { type:'no',  question:'Is this for a defined project team — context should be searchable and threaded?', answer:'No', gate:'Gate 4 — DM or Channel?' },
+      { type:'yes', question:'Are you responding to an email thread where only one person needs your reply?',   answer:'Yes', gate:'Gate 4 — DM or Channel?' }
+    ],
+    result: 'r:replyAll'
+  }
+];
+
+function jumpToScenario(idx) {
+  const s = SCENARIOS[idx];
+  trail = s.trail.map(t => ({ ...t }));
+  current = getOrgAdjustedResult(s.result);
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─────────────────────────────────────────────
+//  ORG SETTINGS
+// ─────────────────────────────────────────────
+const ORG_TOOLS = [
+  { key:'loop',       name:'Microsoft Loop',            desc:'Real-time collaborative workspaces',      icon:ICONS.loop,          default:true  },
+  { key:'viva',       name:'Viva Engage',                desc:'Org-wide community and announcements',   icon:ICONS.viva,          default:true  },
+  { key:'planner',    name:'Microsoft Planner',          desc:'Task boards and project tracking',        icon:ICONS.loop,          default:true  },
+  { key:'teams',      name:'Microsoft Teams',            desc:'Chat, calls, channels, meetings',         icon:ICONS.teamsDM,       default:true  },
+  { key:'sharepoint', name:'SharePoint / OneDrive',      desc:'File storage and version control',        icon:ICONS.sharepoint,    default:true  },
+  { key:'externalguest', name:'Teams Guest Access',      desc:'External collaborators in Teams tenant',  icon:ICONS.teamsChannel,  default:false },
+];
+
+let orgSettings = Object.fromEntries(ORG_TOOLS.map(t => [t.key, t.default]));
+
+const TOOL_FALLBACKS = {
+  loop:         { fallbackResult:'r:outlookEmailFile', note:'Loop is not deployed — recommending SharePoint link sharing instead.' },
+  viva:         { fallbackResult:'r:outlookEmailSensitiveLargeAud', note:'Viva Engage is not deployed — recommending targeted email for org-wide comms.' },
+  externalguest:{ fallbackResult:'r:outlookEmailFormal', note:'Teams guest access is not configured — recommending Outlook for external collaboration.' },
+};
+
+function openSettings() {
+  buildSettingsPanel();
+  document.getElementById('settings-overlay').style.display = 'flex';
+}
+
+function closeSettings() {
+  document.getElementById('settings-overlay').style.display = 'none';
+}
+
+function buildSettingsPanel() {
+  const body = document.getElementById('settings-body');
+  body.innerHTML = `
+    <div class="settings-section-label">Tools Deployed in Your Organization</div>
+    <p style="font-size:0.78rem;color:var(--muted);margin-bottom:1rem;line-height:1.5;">Toggle off any tools your organization has not yet licensed or deployed. The decision tree will route around unlicensed tools and suggest alternatives.</p>
+    ${ORG_TOOLS.map(t => `
+    <div class="settings-tool-row">
+      <div class="settings-tool-info">
+        <div class="settings-tool-icon"><img src="${t.icon}" alt="${t.name}"></div>
+        <div>
+          <div class="settings-tool-name">${t.name}</div>
+          <div class="settings-tool-desc">${t.desc}</div>
+        </div>
+      </div>
+      <label class="toggle-wrap">
+        <input type="checkbox" id="setting-${t.key}" ${orgSettings[t.key] ? 'checked' : ''}>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>`).join('')}
+    <div class="settings-section-label" style="margin-top:1.25rem;">About This Setting</div>
+    <p style="font-size:0.78rem;color:var(--muted);line-height:1.55;">Settings are saved for this session. Unlicensed tools will show a warning badge on result cards and route you to the best available alternative.</p>
+  `;
+}
+
+function applySettings() {
+  ORG_TOOLS.forEach(t => {
+    orgSettings[t.key] = document.getElementById('setting-' + t.key).checked;
+  });
+  closeSettings();
+  if (current.startsWith('r:')) render();
+}
+
+function resetSettings() {
+  ORG_TOOLS.forEach(t => orgSettings[t.key] = t.default);
+  buildSettingsPanel();
+}
+
+function getOrgAdjustedResult(resultKey) {
+  if (!resultKey.startsWith('r:')) return resultKey;
+  const key = resultKey.slice(2);
+  const toolMap = {
+    loop:           ['loop','loopActionItems','coauthorNative'],
+    viva:           ['vivaEngage'],
+    externalguest:  ['externalTeams'],
+  };
+  for (const [settingKey, resultKeys] of Object.entries(toolMap)) {
+    if (resultKeys.includes(key) && !orgSettings[settingKey]) {
+      return TOOL_FALLBACKS[settingKey]?.fallbackResult || resultKey;
+    }
+  }
+  return resultKey;
+}
+
+function getUnlicensedNote(key) {
+  const toolMap = {
+    loop:          ['loop','loopActionItems'],
+    viva:          ['vivaEngage'],
+    externalguest: ['externalTeams'],
+  };
+  for (const [settingKey, resultKeys] of Object.entries(toolMap)) {
+    if (resultKeys.includes(key) && !orgSettings[settingKey]) {
+      return TOOL_FALLBACKS[settingKey]?.note || null;
+    }
+  }
+  return null;
+}
+
+// ─────────────────────────────────────────────
 //  ACTIONS
 // ─────────────────────────────────────────────
+
+function toggleScenarioMode(btn) {
+  const panel = document.getElementById('scenario-panel');
+  const gates = document.getElementById('gate-overview');
+  const open = panel.style.display === 'none';
+  panel.style.display = open ? 'block' : 'none';
+  gates.style.display = open ? 'none' : 'block';
+  btn.textContent = open ? '← Back to gate overview' : '⚡ Jump to a scenario instead';
+  if (open && !document.getElementById('scenario-grid').children.length) buildScenarioGrid();
+}
+
+function buildScenarioGrid() {
+  const grid = document.getElementById('scenario-grid');
+  grid.innerHTML = SCENARIOS.map((s, i) =>
+    `<button class="scenario-btn" onclick="jumpToScenario(${i})">
+      <span class="scenario-icon">${s.icon}</span>
+      <span class="scenario-label">${s.label}</span>
+      <span class="scenario-sub">${s.sub}</span>
+    </button>`
+  ).join('');
+}
+
 function startTree() { current = 'q1'; render(); window.scrollTo({top:0,behavior:'smooth'}); }
 
 function choose(ans) {
   const node = NODES[current];
   trail.push({ type:ans, question:node.q, answer:ans==='yes'?'Yes':'No', gate:node.gate });
-  current = ans==='yes' ? node.yes : node.no;
+  current = getOrgAdjustedResult(ans==='yes' ? node.yes : node.no);
   render(); window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -786,7 +1261,7 @@ function chooseSub(idx) {
   const node = NODES[current];
   const o = node.options[idx];
   trail.push({ type:'sub', question:node.q, answer:o.label, gate:node.gate });
-  current = o.next;
+  current = getOrgAdjustedResult(o.next);
   render(); window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -833,6 +1308,21 @@ document.getElementById('legend-grid').innerHTML = LEGEND_ITEMS.map(item =>
   </div>`).join('');
 
 render();
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
+  const node = NODES[current];
+  if (!node) return;
+  if (node.type === 'yn') {
+    if (e.key === 'y' || e.key === 'Y') choose('yes');
+    if (e.key === 'n' || e.key === 'N') choose('no');
+  } else if (node.type === 'sub') {
+    const num = parseInt(e.key);
+    if (num >= 1 && num <= node.options.length) chooseSub(num - 1);
+  }
+});
+
 </script>
 </body>
 </html>
